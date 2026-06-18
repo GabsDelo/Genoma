@@ -1,0 +1,6 @@
+version: 2
+updates:
+  - package-ecosystem: "npm"
+    directory: "/Genoma/genoma_site_app"
+    schedule:
+      interval: "weekly"
