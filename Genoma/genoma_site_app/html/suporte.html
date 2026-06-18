@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GENOMA | Suporte</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script defer src="../js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <a class="brand" href="/"><span class="brand-mark"><img src="../assets/logo-genoma.svg" alt=""></span><span>GENOMA</span></a>
+    <nav class="nav-links">
+      <a href="/">Inicio</a>
+      <a href="/html/ebook.html">Ebook</a>
+      <a href="/html/suporte.html">Suporte</a>
+      <a href="/html/app.html">Calculadora</a>
+    </nav>
+    <a class="nav-cta checkout-link" href="#" data-checkout>Comprar Agora - R$ 39,90</a>
+  </header>
+
+  <main class="page-shell">
+    <section class="support-layout section-inner">
+      <div>
+        <p class="pill">Atendimento</p>
+        <h1>Suporte GENOMA</h1>
+        <p>Envie duvidas sobre acesso ao ebook, pagamento, calculadora ou uso do material. O retorno fica registrado no backend para acompanhamento.</p>
+        <div class="support-note">
+          <strong>Antes de enviar</strong>
+          <p>Inclua o e-mail usado na compra para facilitar a localizacao do acesso.</p>
+        </div>
+      </div>
+      <form class="support-form" id="supportForm">
+        <label>Nome<input type="text" name="name" placeholder="Seu nome" required></label>
+        <label>E-mail<input type="email" name="email" placeholder="voce@email.com" required></label>
+        <label>Assunto<input type="text" name="subject" placeholder="Ex: acesso ao ebook" required></label>
+        <label>Mensagem<textarea name="message" rows="6" placeholder="Digite sua duvida" required></textarea></label>
+        <button class="button primary" type="submit">Enviar suporte</button>
+        <p class="form-message" id="supportMessage" role="status"></p>
+      </form>
+    </section>
+  </main>
+</body>
+</html>

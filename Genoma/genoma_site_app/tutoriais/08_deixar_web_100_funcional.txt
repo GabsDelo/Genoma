@@ -1,0 +1,73 @@
+GENOMA - COMO DEIXAR WEB 100% FUNCIONAL PARA TERCEIROS
+
+Estado atual do projeto:
+
+O projeto ja tem:
+
+1. Pagina de vendas responsiva.
+2. Pagina separada para ebook.
+3. Pagina separada de suporte.
+4. Pagina separada da calculadora.
+5. Backend Node.js.
+6. API da calculadora da Mega-Sena.
+7. API de suporte.
+8. Configuracao de checkout por variavel CHECKOUT_URL.
+
+O que falta para ficar 100% comercial:
+
+1. Hospedagem online com HTTPS.
+2. Dominio proprio.
+3. Plataforma de pagamento configurada.
+4. Login de usuarios.
+5. Banco de dados real.
+6. Webhook de pagamento aprovado.
+7. Protecao do ebook e da calculadora para somente usuarios pagantes.
+
+Arquitetura recomendada:
+
+Usuario -> Site GENOMA -> Checkout -> Pagamento aprovado -> Webhook -> Banco de dados -> Acesso liberado
+
+Hospedagem recomendada:
+
+Use uma hospedagem que aceite Node.js.
+
+Opcoes:
+
+Render
+Railway
+VPS Ubuntu
+Hostinger com Node.js
+Servidor proprio em maquina virtual
+
+Variaveis de ambiente recomendadas:
+
+PORT
+CHECKOUT_URL
+NODE_ENV
+
+Futuras variaveis para login e pagamento:
+
+DATABASE_URL
+JWT_SECRET
+PAYMENT_WEBHOOK_SECRET
+
+Publicacao basica:
+
+1. Suba o projeto para o GitHub.
+2. Conecte o repositorio em uma plataforma com Node.js.
+3. Configure o comando de inicio:
+
+npm start
+
+4. Configure CHECKOUT_URL.
+5. Ative HTTPS.
+6. Teste:
+
+/api/status
+/api/config
+/api/mega-sena/generate
+/api/support
+
+Observacao importante:
+
+Nunca prometa ganho, acerto ou resultado garantido. O produto deve permanecer como educacional e analitico.

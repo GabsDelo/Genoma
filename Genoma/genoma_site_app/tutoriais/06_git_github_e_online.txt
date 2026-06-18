@@ -1,0 +1,88 @@
+GENOMA - COMO COLOCAR NO GIT/GITHUB E DEIXAR ONLINE
+
+1. Criar repositorio no GitHub
+
+Entre em:
+
+https://github.com/
+
+Crie um repositorio novo, por exemplo:
+
+genoma-site-app
+
+2. Preparar a pasta local
+
+Entre na pasta do projeto:
+
+cd E:\facul\externos\Wilson\genoma_site_app
+
+Inicie o Git:
+
+git init
+
+Adicione os arquivos:
+
+git add .
+
+Crie o commit:
+
+git commit -m "Primeira versao do site GENOMA"
+
+3. Conectar com o GitHub
+
+Use o link do seu repositorio:
+
+git remote add origin https://github.com/SEU_USUARIO/genoma-site-app.git
+
+Envie:
+
+git branch -M main
+git push -u origin main
+
+4. Como deixar online
+
+Para site com backend Node.js, use uma plataforma que rode Node.
+
+Boas opcoes:
+
+Render
+Railway
+VPS/maquina virtual
+Hostinger com Node
+
+Observacao:
+
+GitHub Pages nao e ideal para este projeto completo, porque ele hospeda apenas site estatico.
+Como este projeto tem API em Node.js, prefira Render, Railway ou VM.
+
+5. Deploy simples no Render
+
+1. Crie conta em https://render.com/
+2. Clique em New Web Service.
+3. Conecte seu GitHub.
+4. Escolha o repositorio genoma-site-app.
+5. Configure:
+
+Build Command:
+npm install
+
+Start Command:
+npm start
+
+6. Depois do deploy, o Render vai gerar uma URL publica.
+
+Exemplo:
+
+https://genoma-site-app.onrender.com
+
+6. Link de checkout
+
+Quando o produto estiver na Hotmart ou Kiwify, edite:
+
+html\index.html
+
+Troque:
+
+SEU_LINK_DE_CHECKOUT_AQUI
+
+pelo link real de pagamento.

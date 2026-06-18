@@ -1,0 +1,55 @@
+GENOMA - PAGAMENTO E CHECKOUT
+
+Objetivo:
+
+Deixar o site pronto para vender o acesso por R$ 39,90 usando uma plataforma de pagamento externa.
+
+Como funciona:
+
+1. O site apresenta o GENOMA.
+2. O visitante clica em "Comprar Agora - R$ 39,90".
+3. O botao leva para o link de checkout configurado no servidor.
+4. A plataforma de pagamento processa a compra.
+5. Depois, voce pode liberar o ebook e a calculadora para o comprador.
+
+Configuracao do link de pagamento:
+
+O backend usa a variavel de ambiente:
+
+CHECKOUT_URL
+
+Exemplo no Windows PowerShell:
+
+$env:CHECKOUT_URL="https://seu-link-de-checkout.com"
+npm start
+
+Exemplo em hospedagem online:
+
+Na plataforma de deploy, crie uma variavel de ambiente chamada:
+
+CHECKOUT_URL
+
+E coloque o link real do checkout.
+
+Preco atual:
+
+R$ 39,90
+
+Onde o preco aparece:
+
+html\index.html
+html\ebook.html
+html\suporte.html
+html\app.html
+backend\server.js
+
+Importante:
+
+Este projeto ainda nao tem autenticacao de usuario, area de membros com login ou webhook automatico de pagamento.
+Para ficar 100% comercial, os proximos passos tecnicos sao:
+
+1. Criar login e senha para usuarios.
+2. Criar banco de dados real.
+3. Integrar webhook da plataforma de pagamento.
+4. Liberar acesso automaticamente apos pagamento aprovado.
+5. Proteger o ebook e a calculadora atras do login.

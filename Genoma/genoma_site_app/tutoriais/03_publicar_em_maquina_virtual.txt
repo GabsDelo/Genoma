@@ -1,0 +1,80 @@
+GENOMA - COMO PUBLICAR EM UMA MAQUINA VIRTUAL
+
+Este passo a passo considera uma VM Linux Ubuntu.
+
+1. Acessar a VM
+
+No seu computador:
+
+ssh usuario@IP_DA_VM
+
+2. Atualizar o sistema
+
+sudo apt update
+sudo apt upgrade -y
+
+3. Instalar Node.js
+
+sudo apt install nodejs npm -y
+
+Teste:
+
+node -v
+npm -v
+
+4. Enviar o projeto para a VM
+
+Opcao simples usando SCP:
+
+scp -r genoma_site_app usuario@IP_DA_VM:/home/usuario/
+
+Depois entre na pasta:
+
+cd /home/usuario/genoma_site_app
+
+5. Rodar manualmente
+
+npm start
+
+Se funcionar, acesse:
+
+http://IP_DA_VM:3000
+
+6. Liberar a porta 3000 no firewall
+
+sudo ufw allow 3000
+
+7. Rodar em segundo plano com PM2
+
+Instalar:
+
+sudo npm install -g pm2
+
+Iniciar:
+
+pm2 start backend/server.js --name genoma
+
+Salvar inicializacao:
+
+pm2 save
+pm2 startup
+
+8. Usar dominio e HTTPS
+
+Para projeto real, use Nginx como proxy reverso e Certbot para HTTPS.
+Fluxo recomendado:
+
+Dominio -> Nginx -> Node.js na porta 3000
+
+Comandos base:
+
+sudo apt install nginx certbot python3-certbot-nginx -y
+
+Depois configure o dominio no Nginx e gere o certificado:
+
+sudo certbot --nginx
+
+Observacao:
+
+Hotmart e Kiwify normalmente cuidam do pagamento.
+O site pode ficar na VM e o botao aponta para o link do checkout.

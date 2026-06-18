@@ -1,0 +1,74 @@
+GENOMA - COMO BAIXAR E RODAR O PROJETO
+
+1. Instale o Node.js
+
+Baixe o Node.js LTS em:
+https://nodejs.org/
+
+Depois de instalar, abra o PowerShell e teste:
+
+node -v
+npm -v
+
+Se aparecer a versao, esta funcionando.
+
+2. Entre na pasta do projeto
+
+Exemplo:
+
+cd E:\facul\externos\Wilson\genoma_site_app
+
+3. Rodar o projeto
+
+Este projeto nao precisa instalar bibliotecas externas.
+Execute:
+
+npm start
+
+O terminal deve mostrar:
+
+GENOMA rodando em http://127.0.0.1:3000
+
+4. Abrir no navegador
+
+Acesse:
+
+http://127.0.0.1:3000
+
+5. Testar a API
+
+Acesse:
+
+http://127.0.0.1:3000/api/status
+
+Se aparecer uma resposta JSON com "ok": true, o backend esta funcionando.
+
+6. Testar a calculadora da Mega-Sena
+
+Abra:
+
+http://127.0.0.1:3000
+
+Role ate a secao "Calculadora estrategica da Mega-Sena".
+Preencha a quantidade de jogos e clique em "Gerar combinacoes".
+
+Tambem da para testar direto:
+
+http://127.0.0.1:3000/api/product
+
+7. Onde editar a pagina
+
+HTML:
+html\index.html
+
+CSS:
+css\styles.css
+
+JavaScript do formulario:
+js\main.js
+
+Backend:
+backend\server.js
+
+Ebook PDF:
+assets\ebook-genoma.pdf

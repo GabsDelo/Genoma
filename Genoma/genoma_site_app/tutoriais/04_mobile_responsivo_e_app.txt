@@ -1,0 +1,77 @@
+GENOMA - MOBILE, RESPONSIVO E CAMINHO PARA APP
+
+1. O site ja e responsivo
+
+A pagina usa CSS com media queries.
+Isso faz o layout se adaptar para:
+
+Desktop
+Tablet
+Celular
+
+Principais arquivos:
+
+html\index.html
+css\styles.css
+
+2. Como testar no celular
+
+Rode o backend no computador:
+
+npm start
+
+Descubra o IP local do computador:
+
+ipconfig
+
+Procure por "Endereco IPv4".
+Exemplo:
+
+192.168.0.10
+
+No celular, conectado no mesmo Wi-Fi, acesse:
+
+http://192.168.0.10:3000
+
+Se nao abrir, verifique firewall do Windows.
+
+3. Como transformar em app
+
+Opcao simples:
+
+Transformar o site em PWA.
+
+PWA significa Progressive Web App.
+O usuario abre o site e pode instalar na tela inicial do celular.
+
+Para evoluir para PWA, adicionar:
+
+manifest.json
+service-worker.js
+icone do app
+
+Opcao mais avancada:
+
+Usar Capacitor.
+
+Capacitor empacota um site em aplicativo Android/iOS.
+Fluxo geral:
+
+1. Criar build web.
+2. Instalar Capacitor.
+3. Gerar projeto Android.
+4. Abrir no Android Studio.
+5. Gerar APK/AAB.
+
+Comandos comuns:
+
+npm install @capacitor/core @capacitor/cli
+npx cap init
+npx cap add android
+npx cap open android
+
+4. Recomendacao
+
+Comece como site responsivo.
+Depois publique como PWA.
+Somente depois pense em app na Play Store, porque exige conta de desenvolvedor, politicas, icones, termos e revisao.
