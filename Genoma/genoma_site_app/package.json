@@ -1,7 +1,7 @@
 {
   "name": "genoma-site-app",
   "version": "1.0.0",
-  "description": "Pagina de vendas e backend basico do GENOMA.",
+  "description": "Site, ebook, suporte e calculadora educativa do GENOMA.",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",

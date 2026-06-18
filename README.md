@@ -1,43 +1,66 @@
 # GENOMA
 
-GENOMA e uma plataforma educacional para apoiar decisoes mais conscientes em jogos de loteria, com pagina de vendas, ebook em PDF, suporte e uma calculadora estrategica da Mega-Sena.
+**A inteligencia por tras das decisoes.**
 
-> Aviso: o GENOMA nao preve resultados, nao garante premios e nao oferece metodo infalivel. O projeto tem finalidade educacional e analitica.
+GENOMA e uma plataforma educacional voltada para pensamento estrategico, uso consciente de tecnologia e organizacao de criterios em jogos de loteria. O projeto reune uma pagina de apresentacao, ebook em PDF, area de suporte, calculadora educativa da Mega-Sena e backend Node.js.
 
-## O que existe no projeto
+> Aviso importante: o GENOMA nao preve sorteios, nao garante premios e nao oferece metodo infalivel. Todo o conteudo tem finalidade educacional, analitica e responsavel.
 
-- Landing page responsiva do GENOMA.
-- Pagina de acesso ao ebook.
-- Pagina de suporte.
-- Calculadora educativa da Mega-Sena.
-- Backend Node.js sem dependencias externas.
-- API para leads, suporte, configuracao e geracao educativa de combinacoes.
-- Tutoriais em texto para rodar localmente, publicar online e configurar checkout.
+## Status do projeto
+
+Em desenvolvimento ativo.
+
+Versao atual:
+
+- site responsivo;
+- ebook integrado;
+- calculadora educativa;
+- suporte via formulario;
+- configuracao de checkout por variavel de ambiente;
+- tutoriais de execucao, deploy e API.
+
+## Recursos
+
+- **Pagina inicial** com apresentacao do GENOMA e chamada para compra.
+- **Ebook em PDF** acessivel pelo navegador.
+- **Calculadora estrategica** com filtros educativos para gerar combinacoes.
+- **Suporte** com registro local de mensagens.
+- **Backend Node.js** sem dependencia externa.
+- **Tutoriais** para rodar localmente, publicar online e configurar checkout.
+- **Politicas de colaboracao e seguranca** para manter o projeto organizado.
+
+## Tecnologias
+
+- HTML
+- CSS
+- JavaScript
+- Node.js
+- PDF gerado com Python/ReportLab
 
 ## Estrutura
 
 ```text
 Genoma/
   genoma_site_app/
-    assets/
-    backend/
-    css/
-    data/
-    html/
-    js/
-    tools/
-    tutoriais/
+    assets/       imagens, logo e ebook
+    backend/      servidor Node.js
+    css/          estilos do site
+    data/         arquivos locais de runtime
+    html/         paginas do site
+    js/           scripts do frontend
+    tools/        ferramentas auxiliares
+    tutoriais/    guias em texto
     package.json
 ```
 
-## Como rodar localmente
+## Rodar localmente
 
 ```powershell
 cd Genoma\genoma_site_app
 npm start
 ```
 
-Depois acesse:
+Acesse:
 
 ```text
 http://127.0.0.1:3000
@@ -56,23 +79,81 @@ Sem essa variavel, o botao fica em modo de espera.
 
 ## Rotas principais
 
-- `GET /` - pagina inicial.
-- `GET /html/ebook.html` - acesso ao ebook.
-- `GET /html/suporte.html` - suporte.
-- `GET /html/app.html` - calculadora.
-- `GET /api/status` - status do backend.
-- `GET /api/config` - configuracao publica do produto.
-- `POST /api/leads` - cadastro de interesse.
-- `POST /api/support` - suporte.
-- `POST /api/mega-sena/generate` - calculadora educativa.
+| Metodo | Rota | Descricao |
+| --- | --- | --- |
+| GET | `/` | Pagina inicial |
+| GET | `/html/ebook.html` | Acesso ao ebook |
+| GET | `/html/suporte.html` | Pagina de suporte |
+| GET | `/html/app.html` | Calculadora |
+| GET | `/api/status` | Status do backend |
+| GET | `/api/config` | Configuracao publica |
+| POST | `/api/leads` | Cadastro de interesse |
+| POST | `/api/support` | Mensagens de suporte |
+| POST | `/api/mega-sena/generate` | Geracao educativa de combinacoes |
+
+## Exemplo da API da calculadora
+
+```json
+{
+  "games": 6,
+  "strategy": "balanced",
+  "fixedNumbers": [4, 11],
+  "excludedNumbers": [1, 2, 3]
+}
+```
+
+Estrategias disponiveis:
+
+- `balanced`
+- `anti-popular`
+- `hot`
+- `cold`
+
+## Deploy online
+
+Para deixar o projeto disponivel para terceiros, use uma hospedagem com suporte a Node.js.
+
+Opcoes recomendadas:
+
+- Render
+- Railway
+- VPS Ubuntu
+- Hostinger com Node.js
+
+Variaveis de ambiente recomendadas:
+
+```text
+PORT=3000
+NODE_ENV=production
+CHECKOUT_URL=https://seu-link-de-checkout.com
+```
+
+## Proximos passos
+
+- Criar autenticacao de usuarios.
+- Integrar banco de dados real.
+- Integrar webhook da plataforma de pagamento.
+- Proteger ebook e calculadora apenas para usuarios pagantes.
+- Criar painel administrativo para leads e suporte.
 
 ## Colaboracao
 
-Leia:
+Leia antes de contribuir:
 
 - [CONTRIBUTING.md](CONTRIBUTING.md)
 - [SECURITY.md](SECURITY.md)
 - [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
+
+## Seguranca
+
+Nao publique:
+
+- `.env`
+- senhas
+- tokens
+- chaves de API
+- dados reais de leads
+- mensagens reais de suporte
 
 ## Licenca
 
