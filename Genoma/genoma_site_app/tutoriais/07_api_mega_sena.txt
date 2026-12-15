@@ -1,65 +1,33 @@
 GENOMA - API EDUCATIVA DA MEGA-SENA
 
-Rota:
-
+ROTA
 POST /api/mega-sena/generate
 
-Objetivo:
+Gera combinações de seis dezenas com filtros educativos. A API não prevê sorteios,
+não altera probabilidades e não garante prêmio.
 
-Gerar combinacoes de 6 dezenas com criterios educativos.
-A API nao preve sorteios, nao garante premio e nao aumenta matematicamente a chance oficial do jogo.
-Ela apenas organiza combinacoes usando filtros racionais.
-
-Corpo JSON aceito:
-
+CORPO JSON
 {
   "games": 6,
   "strategy": "balanced",
   "fixedNumbers": [4, 11],
-  "excludedNumbers": [1, 2, 3],
-  "history": [
-    [4, 11, 18, 27, 39, 52],
-    [7, 16, 23, 31, 44, 58]
-  ]
+  "excludedNumbers": [1, 2, 3]
 }
 
-Campos:
+CAMPOS E LIMITES
+- games: inteiro de 1 a 20.
+- strategy: balanced ou anti-popular.
+- fixedNumbers: dezenas inteiras únicas entre 1 e 60; no máximo cinco.
+- excludedNumbers: dezenas inteiras únicas entre 1 e 60.
+- Uma dezena não pode ser fixa e bloqueada ao mesmo tempo.
 
-games:
-Quantidade de jogos para gerar.
-Minimo: 1
-Maximo: 20
+ESTRATÉGIAS HISTÓRICAS
+hot e cold não estão disponíveis. Não há integração com fonte oficial de resultados,
+portanto a API recusa essas opções. Não envie listas inventadas como se fossem histórico
+verificado. A integração futura deve documentar fonte, data, atualização e validação.
 
-strategy:
-balanced
-hot
-cold
-anti-popular
+TESTE NO POWERSHELL
+Invoke-RestMethod -Uri 'http://localhost:3000/api/mega-sena/generate' -Method Post -ContentType 'application/json' -Body '{"games":5,"strategy":"balanced","fixedNumbers":[4,11],"excludedNumbers":[1,2,3]}'
 
-fixedNumbers:
-Dezenas que devem aparecer em todos os jogos.
-Use no maximo 5 dezenas fixas.
-
-excludedNumbers:
-Dezenas que nao devem aparecer.
-
-history:
-Lista opcional de resultados passados.
-Se enviada, a API calcula frequencia simples.
-
-Exemplo no PowerShell:
-
-Invoke-RestMethod -Uri http://127.0.0.1:3000/api/mega-sena/generate -Method POST -ContentType "application/json" -Body '{"games":5,"strategy":"balanced","fixedNumbers":[4,11],"excludedNumbers":[1,2,3]}'
-
-Criterios usados:
-
-1. Equilibrio entre pares e impares.
-2. Equilibrio entre dezenas baixas e altas.
-3. Diversidade entre faixas de dezenas.
-4. Controle de sequencias consecutivas.
-5. Reducao de padroes populares quando a estrategia pede.
-
-Aviso:
-
-Este modulo deve ser apresentado como ferramenta de estudo e organizacao.
-Nao use linguagem como "previsao", "certeza", "resultado garantido" ou "acertar a sena".
+Os resultados incluem estatísticas descritivas e uma pontuação heurística de aderência
+a filtros. A pontuação não é probabilidade nem evidência de maior chance de prêmio.

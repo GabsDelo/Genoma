@@ -6,12 +6,33 @@ const supportForm = document.querySelector("#supportForm");
 const supportMessage = document.querySelector("#supportMessage");
 const leadForm = document.querySelector("#leadForm");
 const formMessage = document.querySelector("#formMessage");
+const menuButton = document.querySelector(".menu-toggle");
+const sidebar = document.querySelector("#primaryNav");
+const navBackdrop = document.querySelector(".nav-backdrop");
+
+function setMenuOpen(open) {
+  if (!menuButton || !sidebar || !navBackdrop) return;
+  sidebar.classList.toggle("is-open", open);
+  document.body.classList.toggle("nav-open", open);
+  menuButton.setAttribute("aria-expanded", String(open));
+  menuButton.setAttribute("aria-label", open ? "Fechar menu" : "Abrir menu");
+  navBackdrop.hidden = !open;
+}
+
+menuButton?.addEventListener("click", () => {
+  setMenuOpen(menuButton.getAttribute("aria-expanded") !== "true");
+});
+navBackdrop?.addEventListener("click", () => setMenuOpen(false));
+sidebar?.querySelectorAll("a").forEach((link) => link.addEventListener("click", () => setMenuOpen(false)));
+document.addEventListener("keydown", (event) => {
+  if (event.key === "Escape") setMenuOpen(false);
+});
 
 function parseNumberList(value) {
   return String(value || "")
     .split(/[,\s;]+/)
-    .map((item) => Number(item.trim()))
-    .filter((item) => Number.isInteger(item) && item >= 1 && item <= 60);
+    .map((item) => item.trim())
+    .filter(Boolean);
 }
 
 async function loadCheckoutConfig() {
@@ -22,20 +43,30 @@ async function loadCheckoutConfig() {
   try {
     const response = await fetch("/api/config");
     const data = await response.json();
-    const checkoutUrl = data.checkoutUrl || "#";
+    const checkoutUrl = data.checkoutConfigured ? data.checkoutUrl : "#";
 
     checkoutLinks.forEach((link) => {
       link.href = checkoutUrl;
       if (checkoutUrl === "#") {
-        link.addEventListener("click", (event) => {
-          event.preventDefault();
-          alert("Checkout ainda nao configurado. Defina a variavel CHECKOUT_URL no servidor.");
-        });
+        link.textContent = "Checkout em configuração";
+        link.classList.add("is-disabled");
+        link.setAttribute("aria-disabled", "true");
+        link.removeAttribute("target");
+        link.addEventListener("click", (event) => event.preventDefault());
+      } else {
+        link.textContent = "Comprar agora · R$ 39,90";
+        link.target = "_blank";
+        link.rel = "noopener noreferrer";
+        link.removeAttribute("aria-disabled");
       }
     });
   } catch (error) {
     checkoutLinks.forEach((link) => {
       link.href = "#";
+      link.textContent = "Checkout indisponível";
+      link.classList.add("is-disabled");
+      link.setAttribute("aria-disabled", "true");
+      link.addEventListener("click", (event) => event.preventDefault());
     });
   }
 }
@@ -45,6 +76,8 @@ if (megaForm) {
     event.preventDefault();
     megaMessage.textContent = "Calculando...";
     megaResults.innerHTML = "";
+    const submitButton = megaForm.querySelector('button[type="submit"]');
+    submitButton.disabled = true;
 
     const formData = new FormData(megaForm);
     const payload = {
@@ -69,19 +102,29 @@ if (megaForm) {
       }
 
       megaMessage.textContent = data.legalNotice;
-      megaResults.innerHTML = data.games
-        .map((game, index) => `
-          <article class="game-card">
-            <strong>Jogo ${index + 1}</strong>
-            <div class="game-numbers">
-              ${game.numbers.map((number) => `<span>${String(number).padStart(2, "0")}</span>`).join("")}
-            </div>
-            <p>Soma: ${game.stats.sum} | Pares: ${game.stats.even} | Impares: ${game.stats.odd} | Score: ${game.score}</p>
-          </article>
-        `)
-        .join("");
+      for (const [index, game] of data.games.entries()) {
+        const card = document.createElement("article");
+        card.className = "game-card";
+        const title = document.createElement("strong");
+        title.textContent = `Jogo ${index + 1}`;
+        const numbers = document.createElement("div");
+        numbers.className = "game-numbers";
+        for (const number of game.numbers) {
+          const ball = document.createElement("span");
+          ball.textContent = String(number).padStart(2, "0");
+          numbers.append(ball);
+        }
+        const stats = document.createElement("p");
+        stats.textContent = `Soma: ${game.stats.sum} | Pares: ${game.stats.even} | Ímpares: ${game.stats.odd}`;
+        const score = document.createElement("p");
+        score.textContent = `Aderência heurística aos filtros: ${game.score}. Não é probabilidade.`;
+        card.append(title, numbers, stats, score);
+        megaResults.append(card);
+      }
     } catch (error) {
       megaMessage.textContent = "Para testar a calculadora, rode o backend com npm start.";
+    } finally {
+      submitButton.disabled = false;
     }
   });
 }
@@ -126,6 +169,7 @@ if (leadForm) {
     const payload = {
       name: formData.get("name"),
       email: formData.get("email"),
+      consent: formData.get("consent") === "on",
       source: "genoma-interest"
     };
 

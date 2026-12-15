@@ -1,73 +1,38 @@
-GENOMA - COMO DEIXAR WEB 100% FUNCIONAL PARA TERCEIROS
+GENOMA - PREPARAR O SITE PARA ACESSO DE TERCEIROS
 
-Estado atual do projeto:
+O QUE JÁ ESTÁ IMPLEMENTADO NO PROTÓTIPO
+- Páginas institucionais, calculadora, e-book e suporte.
+- Servidor Node.js e API da calculadora.
+- Pasta public separada de data e private.
+- Validação básica, limite de payload, rate limit em memória e cabeçalhos HTTP.
+- Testes automatizados com node:test.
 
-O projeto ja tem:
+O QUE NÃO ESTÁ IMPLEMENTADO
+- Autenticação, painel administrativo ou perfis de usuário.
+- Banco de dados de produção, backups ou envio de e-mail.
+- Pagamento integrado, webhook, assinatura ou entrega paga do e-book.
+- Histórico oficial de resultados ou análise de frequência verificável.
+- IA Luna. As apresentações são conceituais.
 
-1. Pagina de vendas responsiva.
-2. Pagina separada para ebook.
-3. Pagina separada de suporte.
-4. Pagina separada da calculadora.
-5. Backend Node.js.
-6. API da calculadora da Mega-Sena.
-7. API de suporte.
-8. Configuracao de checkout por variavel CHECKOUT_URL.
+CHECKLIST ANTES DA PUBLICAÇÃO
+1. Escolha hospedagem Node.js e configure o processo para iniciar com npm start.
+2. Configure domínio, HTTPS, variável PORT e CORS_ORIGINS com origens exatas.
+3. Garanta armazenamento persistente e backups; JSON local não é adequado para várias
+   instâncias nem inclui recuperação automatizada.
+4. Remova dados pessoais de teste e não publique .env, private ou data.
+5. Resolva o risco de o PDF já ter existido no histórico público do Git antes de vender.
+   Uma cópia removida do diretório público não apaga commits anteriores.
+6. Integre e teste autenticação, banco, pagamento, webhooks e acesso ao e-book.
+7. Revise privacidade, retenção, atendimento, termos, acessibilidade e segurança.
+8. Execute npm run check e npm test; teste desktop e celular; monitore erros e logs.
 
-O que falta para ficar 100% comercial:
+ROTAS PARA VERIFICAR
+GET /api/status
+GET /api/config
+POST /api/mega-sena/generate
+POST /api/leads (exige consentimento explícito)
+POST /api/support
+GET /api/ebook (permanece indisponível até haver autenticação e pagamento)
 
-1. Hospedagem online com HTTPS.
-2. Dominio proprio.
-3. Plataforma de pagamento configurada.
-4. Login de usuarios.
-5. Banco de dados real.
-6. Webhook de pagamento aprovado.
-7. Protecao do ebook e da calculadora para somente usuarios pagantes.
-
-Arquitetura recomendada:
-
-Usuario -> Site GENOMA -> Checkout -> Pagamento aprovado -> Webhook -> Banco de dados -> Acesso liberado
-
-Hospedagem recomendada:
-
-Use uma hospedagem que aceite Node.js.
-
-Opcoes:
-
-Render
-Railway
-VPS Ubuntu
-Hostinger com Node.js
-Servidor proprio em maquina virtual
-
-Variaveis de ambiente recomendadas:
-
-PORT
-CHECKOUT_URL
-NODE_ENV
-
-Futuras variaveis para login e pagamento:
-
-DATABASE_URL
-JWT_SECRET
-PAYMENT_WEBHOOK_SECRET
-
-Publicacao basica:
-
-1. Suba o projeto para o GitHub.
-2. Conecte o repositorio em uma plataforma com Node.js.
-3. Configure o comando de inicio:
-
-npm start
-
-4. Configure CHECKOUT_URL.
-5. Ative HTTPS.
-6. Teste:
-
-/api/status
-/api/config
-/api/mega-sena/generate
-/api/support
-
-Observacao importante:
-
-Nunca prometa ganho, acerto ou resultado garantido. O produto deve permanecer como educacional e analitico.
+Toda combinação simples de seis dezenas tem a mesma probabilidade matemática. Não
+prometa previsão, vantagem estatística ou prêmio garantido.

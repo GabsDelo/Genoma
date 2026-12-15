@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>GENOMA | Suporte</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script defer src="../js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menu"><span class="menu-glyph" aria-hidden="true"></span></button>
+    <a class="brand" href="/" aria-label="GENOMA - início"><span class="brand-mark"><img src="../assets/logo-genoma.svg" alt=""></span><span class="brand-name">GENOMA<span class="brand-subtitle">Caçador das Loterias</span></span></a>
+    <div class="topbar-actions"><a class="nav-cta checkout-link" href="#" data-checkout>Checkout em configuração</a></div>
+  </header>
+
+  <div class="app-layout">
+    <button class="nav-backdrop" type="button" aria-label="Fechar menu" hidden></button>
+    <aside class="sidebar" id="primaryNav" aria-label="Navegação do GENOMA">
+      <p class="sidebar-label">Workspace</p>
+      <nav class="sidebar-nav"><a href="/"><span>Início</span></a><a href="/html/app.html"><span>Mega-Sena e calculadora</span></a><a href="/html/ebook.html"><span>E-book</span></a><a href="/html/suporte.html" aria-current="page"><span>Ajuda e suporte</span></a><a href="/#sobre"><span>Sobre o GENOMA</span></a></nav>
+      <p class="sidebar-label">Planejado</p>
+      <div class="sidebar-nav"><span class="planned-link"><span>Histórico oficial</span><span>Futuro</span></span><span class="planned-link"><span>Resultados e auditoria</span><span>Futuro</span></span></div>
+      <div class="luna-status"><strong>Luna</strong><p>Assistente de IA planejada; ainda não conectada.</p></div>
+    </aside>
+
+    <main class="workspace page-shell">
+      <section class="page-heading">
+        <p class="eyebrow">Atendimento</p>
+        <h1>Suporte GENOMA</h1>
+        <p>Envie dúvidas sobre acesso ao e-book, pagamento, calculadora ou uso do material.</p>
+      </section>
+      <section class="support-layout">
+      <div>
+        <div class="support-note">
+          <strong>Como funciona hoje</strong>
+          <p>A mensagem é registrada no armazenamento local do servidor. Ainda não há painel de atendimento nem resposta automática por e-mail.</p>
+        </div>
+      </div>
+      <form class="support-form" id="supportForm">
+        <label>Nome<input type="text" name="name" autocomplete="name" maxlength="120" required></label>
+        <label>E-mail<input type="email" name="email" autocomplete="email" maxlength="254" required></label>
+        <label>Assunto<input type="text" name="subject" maxlength="120" required></label>
+        <label>Mensagem<textarea name="message" rows="6" maxlength="3000" required></textarea></label>
+        <small>Não envie senhas, dados bancários ou informações sensíveis. Consulte o <a href="/html/privacidade.html">aviso de privacidade</a>.</small>
+        <button class="button primary" type="submit">Enviar suporte</button>
+        <p class="form-message" id="supportMessage" role="status" aria-live="polite"></p>
+      </form>
+      </section>
+      <footer class="footer"><nav><a href="/html/privacidade.html">Privacidade</a><a href="/">Início</a></nav></footer>
+    </main>
+  </div>
+</body>
+</html>

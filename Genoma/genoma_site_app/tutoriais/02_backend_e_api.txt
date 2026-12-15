@@ -1,50 +1,37 @@
 GENOMA - BACKEND E API
 
-O backend foi feito em Node.js puro, sem Express, para facilitar o estudo e evitar dependencias.
+O backend usa Node.js puro, sem Express ou dependências externas.
 
-Arquivo principal:
+ARQUIVOS
+- backend\server.js: HTTP, rotas, segurança e entrega de arquivos públicos.
+- backend\mega-sena.js: validação e geração heurística de combinações.
+- backend\storage.js: armazenamento JSON local para desenvolvimento.
+- public\: única pasta publicada via HTTP.
+- private\ e data\: conteúdo fora da raiz pública.
 
-backend\server.js
-
-Rotas criadas:
-
+ROTAS
 GET /api/status
-
-Mostra se a API esta online.
-
 GET /api/product
-
-Retorna informacoes basicas do produto GENOMA.
-
-POST /api/leads
-
-Recebe nome e e-mail do formulario da pagina.
-Salva os dados no arquivo:
-
-data\leads.json
-
+GET /api/config
+GET /api/ebook (503 enquanto não há acesso autenticado)
+POST /api/leads (exige consentimento true)
+POST /api/support
 POST /api/mega-sena/generate
 
-Gera combinacoes educativas da Mega-Sena com criterios de equilibrio.
-Veja o tutorial:
+REQUISIÇÕES POST devem usar Content-Type application/json. Limites e validações são
+aplicados no backend. Erros internos não são devolvidos ao visitante.
 
-tutoriais\07_api_mega_sena.txt
+TESTES
+Dentro desta pasta:
 
-Exemplo de teste no PowerShell:
+   npm run check
+   npm test
 
-Invoke-RestMethod -Uri http://127.0.0.1:3000/api/status
+EXEMPLO DE CONSULTA
+Invoke-RestMethod -Uri 'http://localhost:3000/api/status'
 
-Exemplo de envio de lead:
+O armazenamento JSON é apenas local e não tem painel, autenticação, backup ou garantias
+para várias instâncias. Antes de produção, escolha e teste banco persistente, recuperação
+de backup, controle de acesso e monitoramento.
 
-Invoke-RestMethod -Uri http://127.0.0.1:3000/api/leads -Method POST -ContentType "application/json" -Body '{"name":"Teste","email":"teste@email.com"}'
-
-Importante:
-
-Este backend e didatico.
-Para producao real, o ideal e depois evoluir para:
-
-1. Banco de dados real, como PostgreSQL ou MySQL.
-2. Autenticacao para area de membros.
-3. Integracao com checkout da Hotmart ou Kiwify.
-4. Hospedagem com HTTPS.
-5. Politica de privacidade e termos de uso.
+Ainda não há integração de pagamento, webhook, envio de e-mail, login ou IA Luna.

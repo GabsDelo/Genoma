@@ -1,74 +1,54 @@
-GENOMA - COMO BAIXAR E RODAR O PROJETO
+GENOMA - BAIXAR, TESTAR E RODAR NO WINDOWS
 
-1. Instale o Node.js
+PASTA DESTE CHECKOUT
+E:\Projetos GitHub\Genoma\codigos
 
-Baixe o Node.js LTS em:
-https://nodejs.org/
+REQUISITOS
+- Node.js 20 ou superior (LTS recomendado): https://nodejs.org/
+- Git, caso vá clonar ou sincronizar alterações do GitHub.
 
-Depois de instalar, abra o PowerShell e teste:
+INICIAR O PROJETO
+1. Abra o PowerShell.
+2. Entre na pasta que contém package.json:
 
-node -v
-npm -v
+   Set-Location 'E:\Projetos GitHub\Genoma\codigos\Genoma\genoma_site_app'
 
-Se aparecer a versao, esta funcionando.
+3. Confira sintaxe e testes:
 
-2. Entre na pasta do projeto
+   npm run check
+   npm test
 
-Exemplo:
+4. Inicie o servidor:
 
-cd E:\facul\externos\Wilson\genoma_site_app
+   npm start
 
-3. Rodar o projeto
+5. Acesse no navegador: http://localhost:3000
 
-Este projeto nao precisa instalar bibliotecas externas.
-Execute:
+O terminal precisa continuar aberto enquanto o site estiver em uso. Para encerrar,
+pressione Ctrl+C.
 
-npm start
+PAGINAS
+- Início: http://localhost:3000/
+- Calculadora: http://localhost:3000/html/app.html
+- E-book: http://localhost:3000/html/ebook.html
+- Suporte: http://localhost:3000/html/suporte.html
+- Privacidade: http://localhost:3000/html/privacidade.html
+- Status da API: http://localhost:3000/api/status
 
-O terminal deve mostrar:
+ONDE EDITAR
+- public\html\       páginas
+- public\css\        estilos e responsividade
+- public\js\         interações do navegador
+- public\assets\     imagens e identidade visual
+- backend\           servidor, API e regras do gerador
+- test\               testes automatizados
+- private\            arquivos que nunca devem ser servidos publicamente
+- data\               registros locais privados
 
-GENOMA rodando em http://127.0.0.1:3000
+O diretório public é a única raiz HTTP. Não coloque dados ou documentos pagos em
+public. O Node puro não carrega arquivo .env automaticamente. Defina variáveis no
+PowerShell ou na plataforma de hospedagem. CHECKOUT_URL configura só um link externo;
+não confirma pagamento e não libera o e-book.
 
-4. Abrir no navegador
-
-Acesse:
-
-http://127.0.0.1:3000
-
-5. Testar a API
-
-Acesse:
-
-http://127.0.0.1:3000/api/status
-
-Se aparecer uma resposta JSON com "ok": true, o backend esta funcionando.
-
-6. Testar a calculadora da Mega-Sena
-
-Abra:
-
-http://127.0.0.1:3000
-
-Role ate a secao "Calculadora estrategica da Mega-Sena".
-Preencha a quantidade de jogos e clique em "Gerar combinacoes".
-
-Tambem da para testar direto:
-
-http://127.0.0.1:3000/api/product
-
-7. Onde editar a pagina
-
-HTML:
-html\index.html
-
-CSS:
-css\styles.css
-
-JavaScript do formulario:
-js\main.js
-
-Backend:
-backend\server.js
-
-Ebook PDF:
-assets\ebook-genoma.pdf
+IMPORTANTE: combinações e pontuações são critérios educativos. Não preveem sorteios,
+não aumentam a chance matemática e não garantem prêmio.

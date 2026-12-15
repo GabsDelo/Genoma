@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#08111f">
+  <title>GENOMA | Calculadora Mega-Sena</title>
+  <link rel="stylesheet" href="../css/styles.css">
+  <script defer src="../js/main.js"></script>
+</head>
+<body>
+  <header class="topbar">
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="primaryNav" aria-label="Abrir menu"><span class="menu-glyph" aria-hidden="true"></span></button>
+    <a class="brand" href="/" aria-label="GENOMA - início"><span class="brand-mark"><img src="../assets/logo-genoma.svg" alt=""></span><span class="brand-name">GENOMA<span class="brand-subtitle">Caçador das Loterias</span></span></a>
+    <div class="topbar-actions"><a class="nav-cta checkout-link" href="#" data-checkout>Checkout em configuração</a></div>
+  </header>
+
+  <div class="app-layout">
+    <button class="nav-backdrop" type="button" aria-label="Fechar menu" hidden></button>
+    <aside class="sidebar" id="primaryNav" aria-label="Navegação do GENOMA">
+      <p class="sidebar-label">Workspace</p>
+      <nav class="sidebar-nav"><a href="/"><span>Início</span></a><a href="/html/app.html" aria-current="page"><span>Mega-Sena e calculadora</span></a><a href="/html/ebook.html"><span>E-book</span></a><a href="/html/suporte.html"><span>Ajuda e suporte</span></a><a href="/#sobre"><span>Sobre o GENOMA</span></a></nav>
+      <p class="sidebar-label">Planejado</p>
+      <div class="sidebar-nav"><span class="planned-link"><span>Histórico oficial</span><span>Futuro</span></span><span class="planned-link"><span>Resultados e auditoria</span><span>Futuro</span></span></div>
+      <div class="luna-status"><strong>Luna</strong><p>Assistente de IA planejada; ainda não conectada.</p></div>
+    </aside>
+
+    <main class="workspace page-shell">
+      <section class="page-heading">
+        <p class="eyebrow">Mega-Sena · ferramenta educativa</p>
+        <h1>Calculadora de combinações</h1>
+        <p>Use filtros para organizar jogos. Eles não alteram a probabilidade matemática de uma combinação ser sorteada.</p>
+      </section>
+    <section class="section-inner calculator-section">
+      <div class="info-panel calculator-copy"><h2>Critérios transparentes</h2><p>A estratégia equilibrada e a opção anti-padrões usam heurísticas descritivas. Frequência histórica só estará disponível quando uma fonte validada for integrada.</p><p class="legal-note">Todas as combinações válidas de seis dezenas têm a mesma chance. A pontuação é apenas aderência a filtros, não uma previsão.</p></div>
+
+      <form class="calculator-form" id="megaForm">
+        <label>Quantidade de jogos<input type="number" name="games" min="1" max="20" value="6"></label>
+        <label>
+          Estrategia
+          <select name="strategy">
+            <option value="balanced">Equilibrada</option>
+            <option value="anti-popular">Anti-popular</option>
+            <option value="hot" disabled>Mais frequentes · histórico pendente</option>
+            <option value="cold" disabled>Menos frequentes · histórico pendente</option>
+          </select>
+        </label>
+        <label>Dezenas fixas<input type="text" name="fixed" inputmode="numeric" autocomplete="off" placeholder="Ex.: 4, 11" aria-describedby="numberHelp"></label>
+        <label>Dezenas bloqueadas<input type="text" name="excluded" inputmode="numeric" autocomplete="off" placeholder="Ex.: 1, 2, 3"></label>
+        <small id="numberHelp">Informe dezenas únicas de 1 a 60. Máximo de cinco dezenas fixas.</small>
+        <button class="button primary" type="submit">Gerar combinações</button>
+        <p class="form-message" id="megaMessage" role="status" aria-live="polite"></p>
+      </form>
+
+      <div class="results-panel" id="megaResults" aria-live="polite"></div>
+    </section>
+      <footer class="footer"><strong>Aviso estatístico</strong><p>Resultados de loteria são aleatórios. Os filtros não garantem prêmio e não tornam uma combinação mais provável.</p><nav><a href="/html/privacidade.html">Privacidade</a><a href="/html/suporte.html">Suporte</a></nav></footer>
+    </main>
+  </div>
+</body>
+</html>
