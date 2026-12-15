@@ -1,0 +1,94 @@
+GENOMA - HISTORICO E GUIA RAPIDO
+================================
+
+LOCAL DO CHECKOUT GIT
+E:\Projetos GitHub\Genoma\codigos
+
+O codigo principal do site fica em:
+E:\Projetos GitHub\Genoma\codigos\Genoma\genoma_site_app
+
+Este repositorio esta conectado ao GitHub:
+https://github.com/GabsDelo/Genoma
+
+O QUE JA FOI DESENVOLVIDO
+-------------------------
+- Site com painel GENOMA, página inicial, calculadora, página de ebook, suporte
+  e aviso informativo de privacidade; interface responsiva em desktop e mobile.
+- Referências visuais analisadas em ..\documentos; as apresentações descrevem
+  conceitos e telas futuras, não funcionalidades já concluídas.
+- PDF do ebook guardado em private, fora dos arquivos públicos HTTP.
+- Backend em Node.js com API para status, configuracao, cadastro de
+  interessados, mensagens de suporte e geracao de combinacoes.
+- Geracao de combinacoes com filtros e estrategias educativas. O sistema
+  organiza criterios; nao preve sorteios nem garante premios.
+- Tutoriais em arquivos .txt dentro de Genoma\genoma_site_app\tutoriais.
+- Arquivos de contribuicao, conduta, licenca e seguranca na raiz do repositorio.
+- Dados locais de leads e suporte sao ignorados pelo Git para nao publicar
+  informacoes pessoais por engano.
+
+ESTRUTURA PRINCIPAL
+-------------------
+Genoma\genoma_site_app\public       Unica raiz servida por HTTP
+Genoma\genoma_site_app\private      Ebook e outros arquivos privados
+Genoma\genoma_site_app\backend      Servidor, API e regras de negocio
+Genoma\genoma_site_app\data         Dados locais privados de execucao
+Genoma\genoma_site_app\test         Testes automatizados
+Genoma\genoma_site_app\tools        Ferramentas auxiliares
+Genoma\genoma_site_app\tutoriais    Guias em texto
+
+COMO INICIAR NO WINDOWS
+-----------------------
+1. Instale uma versao LTS do Node.js: https://nodejs.org/
+2. Abra o PowerShell e execute:
+
+  Set-Location 'E:\Projetos GitHub\Genoma\codigos\Genoma\genoma_site_app'
+   npm start
+
+3. Acesse no navegador:
+
+   http://localhost:3000
+
+Para conferir a sintaxe do backend, abra outro PowerShell na mesma pasta e rode:
+
+   npm run check
+
+Para executar os testes automatizados:
+
+   npm test
+
+PRINCIPAIS ROTAS DA API
+-----------------------
+GET  /api/status
+GET  /api/product
+GET  /api/config
+POST /api/leads
+POST /api/support
+POST /api/mega-sena/generate
+
+O QUE AINDA PRECISA PARA VENDER E OPERAR ONLINE
+-----------------------------------------------
+- Configurar um checkout real e seguro. A variavel CHECKOUT_URL apenas aponta
+  para o checkout; ela nao processa pagamentos nem confirma compras sozinha.
+- Implementar confirmacao de pagamento por webhook e liberar o ebook apenas
+  para compradores autenticados.
+- Escolher banco de dados persistente e configurar backups e controle de acesso.
+- Publicar o backend em uma hospedagem Node.js, configurar dominio e HTTPS,
+  testar em producao e definir monitoramento.
+- Revisar privacidade, termos de uso, atendimento e obrigacoes aplicaveis antes
+  de receber pagamentos e dados de clientes.
+
+IMPORTANTE
+----------
+O GENOMA e um material educacional. Nenhuma analise ou combinacao aumenta a
+probabilidade matematica de uma aposta simples, preve resultados ou garante
+premios. Loterias envolvem risco; jogue com responsabilidade.
+
+Proteja senhas, chaves de API, arquivos .env e dados de clientes. Nunca os
+adicione ao GitHub. O repositorio remoto e publico.
+
+MIGRACAO DE PASTA
+-----------------
+O checkout ativo conectado ao GitHub fica em E:\Projetos GitHub\Genoma\codigos.
+As referencias visuais e apresentacoes estao em E:\Projetos GitHub\Genoma\documentos.
+Use o checkout em codigos para editar e sincronizar. A branch atual desta etapa
+e feature/genoma-evolucao; revise e integre as alteracoes antes de usar main.
