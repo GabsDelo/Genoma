@@ -46,14 +46,15 @@
       </section>
 
       <section class="dashboard-top" aria-label="Resumo do sistema">
-        <div class="welcome-panel"><h2>Olá! Bem-vindo ao GENOMA</h2><p>A Mega-Sena é a primeira modalidade. A calculadora educativa está disponível para montar combinações com critérios explícitos.</p></div>
-        <div class="luna-panel"><strong>Luna · núcleo planejado</strong><p>A integração de inteligência artificial ainda não foi implementada.</p></div>
+        <div class="welcome-panel"><p class="eyebrow">Painel GENOMA</p><h2>Olá! Bem-vindo ao GENOMA</h2><p>A Mega-Sena é a primeira modalidade. A calculadora educativa organiza critérios para você montar combinações sem prometer previsões.</p><div class="hero-actions"><a class="button primary" href="/html/app.html">Abrir calculadora</a><a class="button secondary" href="/html/suporte.html">Ajuda e suporte</a></div><p class="legal-mini">Todas as combinações válidas têm a mesma probabilidade.</p></div>
+        <figure class="luna-reference-card"><img src="../assets/luna-dashboard-conceito.jpeg" alt="Conceito visual do painel GENOMA com a assistente Luna e módulos de análise"><figcaption>Referência conceitual. Indicadores e estados mostrados na imagem não são dados reais do sistema.</figcaption></figure>
       </section>
 
       <section class="status-grid" aria-label="Status dos recursos">
+        <article class="status-card"><span class="status-label">API GENOMA</span><strong id="apiStatus">Verificando...</strong><span id="apiStatusChip" class="status-chip pending">Conectando</span></article>
         <article class="status-card"><span class="status-label">Calculadora Mega-Sena</span><strong>Disponível</strong><span class="status-chip">Ativa</span></article>
         <article class="status-card"><span class="status-label">Histórico oficial</span><strong>Não conectado</strong><span class="status-chip pending">Pendente</span></article>
-        <article class="status-card"><span class="status-label">Pagamento e acesso</span><strong>Checkout não configurado</strong><span class="status-chip pending">Pendente</span></article>
+        <article class="status-card"><span class="status-label">Pagamento e acesso</span><strong id="checkoutStatus">Verificando...</strong><span id="checkoutStatusChip" class="status-chip pending">Pendente</span></article>
         <article class="status-card"><span class="status-label">Suporte</span><strong>Formulário disponível</strong><span class="status-chip">Ativo</span></article>
       </section>
 
@@ -86,7 +87,7 @@
       </div>
 
       <div class="hero-image-card hero-image-card-main">
-        <img src="../assets/hero-genoma.png" alt="Painel visual do GENOMA com analise de numeros da Mega-Sena">
+        <img src="../assets/analytics-genoma.png" alt="Ilustração de gráficos e elementos para análise de dados">
       </div>
     </section>
 

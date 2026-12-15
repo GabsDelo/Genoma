@@ -29,6 +29,20 @@ test("serve paginas publicas e cabecalhos de seguranca", async () => {
   assert.match(response.headers.get("content-security-policy"), /object-src 'none'/);
 });
 
+test("painel inicial inclui a referencia da Luna e informa que e conceitual", async () => {
+  const response = await fetch(baseUrl);
+  const html = await response.text();
+  assert.match(html, /luna-dashboard-conceito\.jpeg/);
+  assert.match(html, /Indicadores e estados mostrados na imagem não são dados reais/);
+  assert.match(html, /id="apiStatus"/);
+  assert.match(html, /id="checkoutStatus"/);
+
+  const image = await fetch(`${baseUrl}/assets/luna-dashboard-conceito.jpeg`);
+  assert.equal(image.status, 200);
+  assert.match(image.headers.get("content-type"), /image\/jpeg/);
+  assert.ok((await image.arrayBuffer()).byteLength > 100_000);
+});
+
 test("nao serve dados, pdf, pastas privadas nem traversal", async () => {
   for (const url of [
     "/data/leads.json",

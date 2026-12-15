@@ -71,6 +71,39 @@ async function loadCheckoutConfig() {
   }
 }
 
+async function loadDashboardStatus() {
+  const apiLabel = document.querySelector("#apiStatus");
+  const apiChip = document.querySelector("#apiStatusChip");
+  const checkoutLabel = document.querySelector("#checkoutStatus");
+  const checkoutChip = document.querySelector("#checkoutStatusChip");
+  if (!apiLabel || !apiChip || !checkoutLabel || !checkoutChip) return;
+
+  try {
+    const [statusResponse, configResponse] = await Promise.all([
+      fetch("/api/status"),
+      fetch("/api/config")
+    ]);
+    if (!statusResponse.ok || !configResponse.ok) throw new Error("Status indisponivel.");
+    const [status, config] = await Promise.all([statusResponse.json(), configResponse.json()]);
+
+    apiLabel.textContent = status.ok ? "Conectada" : "Indisponível";
+    apiChip.textContent = status.ok ? "Online" : "Offline";
+    apiChip.classList.toggle("pending", !status.ok);
+
+    const checkoutReady = config.checkoutConfigured === true;
+    checkoutLabel.textContent = checkoutReady ? "Link configurado" : "Não configurado";
+    checkoutChip.textContent = checkoutReady ? "Externo" : "Pendente";
+    checkoutChip.classList.toggle("pending", !checkoutReady);
+  } catch (error) {
+    apiLabel.textContent = "Indisponível";
+    apiChip.textContent = "Offline";
+    apiChip.classList.add("pending");
+    checkoutLabel.textContent = "Não verificado";
+    checkoutChip.textContent = "Pendente";
+    checkoutChip.classList.add("pending");
+  }
+}
+
 if (megaForm) {
   megaForm.addEventListener("submit", async (event) => {
     event.preventDefault();
@@ -193,3 +226,4 @@ if (leadForm) {
 }
 
 loadCheckoutConfig();
+loadDashboardStatus();

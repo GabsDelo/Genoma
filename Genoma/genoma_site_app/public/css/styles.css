@@ -139,6 +139,12 @@ p { color: var(--muted); }
 .welcome-panel, .luna-panel { padding: 22px; }
 .welcome-panel { border-left: 3px solid var(--cyan); }
 .welcome-panel p { margin: 8px 0 0; }
+.welcome-panel .eyebrow { margin: 0 0 8px; color: var(--cyan); font-size: 12px; font-weight: 800; }
+.welcome-panel .hero-actions { margin-top: 16px; }
+.welcome-panel .legal-mini { color: var(--muted); font-size: 11px; }
+.luna-reference-card { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-soft); }
+.luna-reference-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
+.luna-reference-card figcaption { padding: 9px 12px; color: var(--muted); font-size: 11px; line-height: 1.4; }
 .luna-panel { border-color: #594a85; }
 .luna-panel strong { color: var(--violet); }
 .luna-panel p { margin: 6px 0 0; font-size: 13px; }
