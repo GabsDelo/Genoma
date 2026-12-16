@@ -29,14 +29,19 @@ test("serve paginas publicas e cabecalhos de seguranca", async () => {
   assert.match(response.headers.get("content-security-policy"), /object-src 'none'/);
 });
 
-test("painel inicial apresenta a Luna como modulo futuro sem embutir a imagem de referencia", async () => {
+test("painel modular distingue recursos conectados, demonstrativos e planejados", async () => {
   const response = await fetch(baseUrl);
   const html = await response.text();
   assert.match(html, /Assistente do GENOMA/);
-  assert.match(html, /A integração de inteligência artificial ainda não está ativa/);
+  assert.match(html, /A IA ainda não está conectada/);
   assert.doesNotMatch(html, /luna-dashboard-conceito\.jpeg/);
   assert.match(html, /id="apiStatus"/);
-  assert.match(html, /id="checkoutStatus"/);
+  for (const moduleId of ["matriz", "historico", "analises", "conferencia", "relatorios", "luna", "planos", "conta"]) {
+    assert.match(html, new RegExp(`id="${moduleId}"`));
+  }
+  assert.match(html, /id="numberMatrix"/);
+  assert.match(html, /id="calculatorModuleState"/);
+  assert.match(html, /gate ainda não implementado/i);
   assert.match(html, /href="\/html\/app\.html"/);
   assert.match(html, /href="\/html\/ebook\.html"/);
   assert.match(html, /href="\/html\/suporte\.html"/);

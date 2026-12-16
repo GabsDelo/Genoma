@@ -26,15 +26,23 @@
       <nav class="sidebar-nav">
         <a href="/" aria-current="page"><span>Início</span></a>
         <a href="/html/app.html"><span>Mega-Sena e calculadora</span></a>
+        <a href="#matriz"><span>Matriz 6 × 10</span></a>
+        <a href="#historico"><span>Histórico e concursos</span></a>
+      </nav>
+      <p class="sidebar-label">Inteligência GENOMA</p>
+      <nav class="sidebar-nav">
+        <a href="#analises"><span>Análises estatísticas</span></a>
+        <a href="#conferencia"><span>Conferência</span></a>
+        <a href="#relatorios"><span>Relatórios e auditoria</span></a>
+        <a href="#luna"><span>IA Luna</span></a>
+      </nav>
+      <p class="sidebar-label">Conta e gestão</p>
+      <nav class="sidebar-nav">
+        <a href="#planos"><span>Planos e assinaturas</span></a>
+        <a href="#conta"><span>Perfil e segurança</span></a>
         <a href="/html/ebook.html"><span>E-book</span></a>
         <a href="/html/suporte.html"><span>Ajuda e suporte</span></a>
-        <a href="#sobre"><span>Sobre o GENOMA</span></a>
       </nav>
-      <p class="sidebar-label">Planejado</p>
-      <div class="sidebar-nav">
-        <span class="planned-link"><span>Histórico oficial</span><span>Futuro</span></span>
-        <span class="planned-link"><span>Resultados e auditoria</span><span>Futuro</span></span>
-      </div>
       <div class="luna-status"><strong>Luna</strong><p>Assistente de IA planejada; ainda não conectada.</p></div>
     </aside>
 
@@ -42,39 +50,99 @@
       <section class="page-heading">
         <p class="eyebrow">Painel inicial</p>
         <h1>GENOMA — Caçador das Loterias</h1>
-        <p>Organize critérios e consulte as ferramentas que já estão disponíveis. O GENOMA não prevê sorteios nem promete prêmios.</p>
+        <p>Uma plataforma modular para organizar, analisar e conferir dados de loterias. Os módulos mostram seu estado real de integração.</p>
       </section>
 
       <section class="dashboard-top" aria-label="Resumo do sistema">
-        <div class="welcome-panel"><p class="eyebrow">Painel GENOMA</p><h2>Olá! Bem-vindo ao GENOMA</h2><p>A Mega-Sena é a primeira modalidade. A calculadora educativa organiza critérios para você montar combinações sem prometer previsões.</p><div class="hero-actions"><a class="button primary" href="/html/app.html">Abrir calculadora</a><a class="button secondary" href="/html/suporte.html">Ajuda e suporte</a></div><p class="legal-mini">Todas as combinações válidas têm a mesma probabilidade.</p></div>
+        <div class="welcome-panel"><p class="eyebrow">Central de inteligência</p><h2>Seu workspace GENOMA</h2><p>A Mega-Sena é a primeira modalidade. Acesse os módulos para explorar a interface e acompanhe o que já está conectado, demonstrativo ou planejado.</p><div class="hero-actions"><a class="button primary" href="/html/app.html">Abrir calculadora</a><a class="button secondary" href="#modulos">Explorar módulos</a></div><p class="legal-mini">Nenhum filtro, análise ou IA prevê sorteios ou aumenta a probabilidade de uma combinação.</p></div>
         <section class="luna-panel" aria-labelledby="lunaTitle">
           <div class="luna-panel-heading"><span class="luna-mark" aria-hidden="true">L</span><div><p class="eyebrow">Assistente do GENOMA</p><h2 id="lunaTitle">Luna</h2></div><span class="status-chip pending">Em planejamento</span></div>
-          <p>A Luna foi pensada para explicar módulos e organizar análises. A integração de inteligência artificial ainda não está ativa.</p>
+          <p>A Luna é proposta como coordenadora dos módulos. A IA ainda não está conectada.</p>
           <div class="luna-capabilities"><span>Organizar</span><span>Explicar</span><span>Auditar</span></div>
-          <div class="hero-actions"><a class="button secondary" href="#sobre">Conhecer o GENOMA</a><a class="button tertiary" href="/html/app.html">Explorar calculadora</a></div>
+          <div class="hero-actions"><a class="button secondary" href="#luna">Conhecer a Luna</a><a class="button tertiary" href="/html/app.html">Explorar calculadora</a></div>
         </section>
       </section>
 
       <section class="status-grid" aria-label="Status dos recursos">
         <article class="status-card"><span class="status-label">API GENOMA</span><strong id="apiStatus">Verificando...</strong><span id="apiStatusChip" class="status-chip pending">Conectando</span></article>
-        <a class="status-card status-card-link" href="/html/app.html"><span class="status-label">Calculadora Mega-Sena</span><strong>Disponível</strong><span class="status-chip">Abrir ferramenta</span></a>
-        <article class="status-card"><span class="status-label">Histórico oficial</span><strong>Não conectado</strong><span class="status-chip pending">Pendente</span></article>
-        <a class="status-card status-card-link" href="/html/ebook.html"><span class="status-label">Pagamento e acesso</span><strong id="checkoutStatus">Verificando...</strong><span id="checkoutStatusChip" class="status-chip pending">Ver detalhes</span></a>
+        <a class="status-card status-card-link" href="/html/app.html"><span class="status-label">Calculadora Mega-Sena</span><strong id="calculatorStatus">Disponível no backend local</strong><span id="calculatorStatusChip" class="status-chip">Abrir ferramenta</span></a>
+        <a class="status-card status-card-link" href="#historico"><span class="status-label">Fonte oficial</span><strong>Não conectada</strong><span class="status-chip pending">Histórico pendente</span></a>
+        <a class="status-card status-card-link" href="#conta"><span class="status-label">Conta e assinatura</span><strong>Demonstrativas</strong><span class="status-chip pending">Sem autenticação</span></a>
         <a class="status-card status-card-link" href="/html/suporte.html"><span class="status-label">Suporte</span><strong>Formulário disponível</strong><span class="status-chip">Abrir suporte</span></a>
       </section>
 
-      <div class="section-title"><h2>Acesso rápido</h2><p>Ferramentas disponíveis neste protótipo</p></div>
+      <div class="section-title" id="modulos"><h2>Central de módulos</h2><p>Interface do produto e estado de cada recurso</p></div>
       <section class="module-grid" aria-label="Acesso rápido aos módulos">
-        <a class="module-card" href="/html/app.html"><h3>Calculadora educativa</h3><p>Gere combinações e veja os critérios aplicados.</p><span class="module-link">Abrir calculadora</span></a>
-        <a class="module-card" href="/html/ebook.html"><h3>E-book GENOMA</h3><p>A entrega protegida será habilitada após integrar pagamento e autenticação.</p><span class="module-link">Ver status do acesso</span></a>
-        <a class="module-card" href="/html/suporte.html"><h3>Ajuda e suporte</h3><p>Envie uma dúvida pelo formulário do projeto.</p><span class="module-link">Abrir suporte</span></a>
+        <a class="module-card" href="/html/app.html"><span class="module-state live" id="calculatorModuleState">Disponível · backend local</span><h3>Calculadora Mega-Sena</h3><p>Geração heurística com dezenas fixas, bloqueadas e validação básica.</p><span class="module-link">Abrir calculadora</span></a>
+        <a class="module-card" href="#matriz"><span class="module-state demo">Demonstrativo</span><h3>Matriz 6 × 10</h3><p>Selecione dezenas por linha e coluna e envie-as como fixas.</p><span class="module-link">Abrir matriz</span></a>
+        <a class="module-card" href="#historico"><span class="module-state pending">Não conectado</span><h3>Histórico e concursos</h3><p>Espaço preparado para dados oficiais com proveniência e validação.</p><span class="module-link">Ver especificação</span></a>
+        <a class="module-card" href="#analises"><span class="module-state pending">Aguardando histórico</span><h3>Análises estatísticas</h3><p>Distribuições, janelas temporais e padrões descritivos.</p><span class="module-link">Ver análises previstas</span></a>
+        <a class="module-card" href="#conferencia"><span class="module-state pending">Especificação</span><h3>Inteligência de conferência</h3><p>Gate futuro de integridade antes de exportar combinações.</p><span class="module-link">Ver critérios</span></a>
+        <a class="module-card" href="#relatorios"><span class="module-state pending">Planejado</span><h3>Relatórios e auditoria</h3><p>Rastreabilidade das execuções, parâmetros e versões de algoritmo.</p><span class="module-link">Ver estrutura</span></a>
+        <a class="module-card" href="#luna"><span class="module-state pending">IA não conectada</span><h3>Assistente Luna</h3><p>Conceito de orquestração com validação determinística dos módulos.</p><span class="module-link">Conhecer a proposta</span></a>
+        <a class="module-card" href="#planos"><span class="module-state pending">Modelo proposto</span><h3>Planos e assinaturas</h3><p>Perfis de acesso ainda sem preços ou cobrança habilitados.</p><span class="module-link">Ver proposta</span></a>
+        <a class="module-card" href="#conta"><span class="module-state pending">Sem autenticação</span><h3>Perfil e segurança</h3><p>Tela demonstrativa; contas e permissões ainda precisam ser implementadas.</p><span class="module-link">Ver requisitos</span></a>
       </section>
 
-      <div class="section-title"><h2>Em planejamento</h2><p>Itens conceituais das apresentações, ainda sem dados ou integração</p></div>
-      <section class="planned-grid" aria-label="Módulos planejados">
-        <article class="planned-card"><strong>Histórico e resultados</strong><span>Falta conectar uma fonte oficial e validar atualizações.</span></article>
-        <article class="planned-card"><strong>Análises e relatórios</strong><span>Não há análise histórica automática disponível.</span></article>
-        <article class="planned-card"><strong>Conta e planos</strong><span>Autenticação e controle de assinaturas não implementados.</span></article>
+      <div class="notice">Ambiente demonstrativo: apenas a calculadora atual usa a API GENOMA. Histórico oficial, análises históricas, gate de conferência, relatórios, IA, autenticação, permissões e pagamentos ainda não estão integrados.</div>
+
+      <section class="module-section" id="matriz" aria-labelledby="matrixTitle">
+        <div class="section-title"><h2 id="matrixTitle">Matriz GENOMA · 6 × 10</h2><span class="module-state demo">Visualização demonstrativa</span></div>
+        <p class="section-copy">As linhas representam faixas de dez dezenas; as colunas agrupam o algarismo final. Selecione até cinco dezenas para preencher o campo de dezenas fixas da calculadora.</p>
+        <div class="matrix-toolbar"><strong id="matrixSelection" role="status" aria-live="polite">Nenhuma dezena selecionada</strong><div><button class="button tertiary" id="clearMatrix" type="button">Limpar seleção</button><a class="button primary is-disabled" id="applyMatrix" href="/html/app.html" aria-disabled="true">Usar na calculadora</a></div></div>
+        <div class="number-matrix" id="numberMatrix" aria-label="Matriz de dezenas Mega-Sena"></div>
+        <p class="legal-note">A matriz organiza visualmente as dezenas. Posição e agrupamento não indicam chance maior de sorteio.</p>
+      </section>
+
+      <section class="module-section" id="historico" aria-labelledby="historyTitle">
+        <div class="section-title"><h2 id="historyTitle">Histórico oficial e concursos</h2><span class="module-state pending">Fonte não conectada</span></div>
+        <p class="section-copy">Esta área só exibirá resultados depois da integração de uma fonte oficial validada. Não há concursos carregados no momento.</p>
+        <div class="info-panel"><h3>Campos necessários para cada registro</h3><div class="requirement-list"><span>Número do concurso</span><span>Data do sorteio</span><span>Seis dezenas validadas</span><span>Fonte e URL de origem</span><span>Data de captura e hash</span><span>Estado de validação</span></div></div>
+      </section>
+
+      <section class="module-section" id="analises" aria-labelledby="analysisTitle">
+        <div class="section-title"><h2 id="analysisTitle">Análises estatísticas</h2><span class="module-state pending">Aguardando histórico</span></div>
+        <div class="module-grid analysis-grid">
+          <article class="info-panel"><h3>Linhas e colunas</h3><p>Contagens e padrões por concurso e janela, após validar a fonte.</p></article>
+          <article class="info-panel"><h3>Soma e paridade</h3><p>Distribuições descritivas, sem inferência de previsão.</p></article>
+          <article class="info-panel"><h3>Sequências e repetições</h3><p>Intervalos e dezenas repetidas entre concursos documentados.</p></article>
+          <article class="info-panel"><h3>Janelas temporais</h3><p>Comparação de 3, 5, 10 e 20 concursos, quando houver dados suficientes.</p></article>
+          <article class="info-panel"><h3>Ordem combinatória</h3><p>Rank lexicográfico no universo de 50.063.860 combinações simples.</p></article>
+          <article class="info-panel"><h3>Backtesting</h3><p>Teste futuro com baseline e sem vazamento temporal.</p></article>
+        </div>
+        <p class="legal-note">Frequências passadas descrevem o histórico; não demonstram capacidade de prever sorteios futuros.</p>
+      </section>
+
+      <section class="module-section" id="conferencia" aria-labelledby="checkTitle">
+        <div class="section-title"><h2 id="checkTitle">Inteligência de conferência</h2><span class="module-state pending">Gate ainda não implementado</span></div>
+        <div class="info-panel"><p>A calculadora atual valida formato e critérios básicos no backend. O gate independente de conferência antes de exportar ainda precisa ser desenvolvido.</p><div class="requirement-list"><span>Seis dezenas por jogo</span><span>Valores inteiros de 01 a 60</span><span>Sem repetição interna</span><span>Sem jogos duplicados no lote</span><span>Filtros aplicados e recalculados</span><span>Versão e parâmetros registrados</span><span>Rejeições com justificativa</span><span>Exportação bloqueada em caso de erro</span></div></div>
+      </section>
+
+      <section class="module-section" id="relatorios" aria-labelledby="reportsTitle">
+        <div class="section-title"><h2 id="reportsTitle">Relatórios e auditoria</h2><span class="module-state pending">Planejado</span></div>
+        <div class="info-panel"><p>Uma execução auditável deverá ser reproduzível e explicar quais dados e algoritmo foram usados.</p><div class="requirement-list"><span>ID e horário da execução</span><span>Parâmetros e filtros</span><span>Versão do algoritmo</span><span>Fonte e versão dos dados</span><span>Resultado da conferência</span><span>Motivos de rejeição</span><span>Exportação CSV/PDF</span></div></div>
+      </section>
+
+      <section class="module-section" id="luna" aria-labelledby="lunaModuleTitle">
+        <div class="section-title"><h2 id="lunaModuleTitle">IA Luna</h2><span class="module-state pending">Integração futura</span></div>
+        <div class="dashboard-top"><div class="info-panel"><h3>Camada de orquestração proposta</h3><p>A Luna poderá interpretar pedidos, encaminhá-los a módulos autorizados e explicar resultados já validados. Não há modelo de IA conectado neste site.</p><ol class="flow-list"><li>Entender a solicitação</li><li>Verificar módulo e permissão</li><li>Acionar serviço determinístico</li><li>Conferir a resposta</li><li>Explicar limites e proveniência</li></ol></div><div class="info-panel"><h3>Limites permanentes</h3><p>A Luna não deve inventar resultados, substituir validações nem prometer previsões ou ganhos.</p></div></div>
+      </section>
+
+      <section class="module-section" id="planos" aria-labelledby="plansTitle">
+        <div class="section-title"><h2 id="plansTitle">Planos e assinaturas</h2><span class="module-state pending">Proposta, sem cobrança</span></div>
+        <p class="section-copy">Nomes e recursos abaixo são uma hipótese de produto. Preços, limites e permissões precisam de decisão antes de qualquer venda.</p>
+        <div class="plan-grid">
+          <article class="info-panel"><span class="module-state demo">Entrada</span><h3>Grátis</h3><p>Conteúdo educativo, calculadora básica e matriz.</p></article>
+          <article class="info-panel"><span class="module-state demo">Intermediário</span><h3>Plus</h3><p>Possíveis filtros adicionais e relatórios básicos.</p></article>
+          <article class="info-panel"><span class="module-state demo">Avançado</span><h3>Premium</h3><p>Análises históricas e exportações, após implementação.</p></article>
+          <article class="info-panel"><span class="module-state demo">Especialista</span><h3>Especialista</h3><p>Possíveis módulos avançados com autorização no servidor.</p></article>
+        </div>
+        <p class="legal-note">Não há login, cobrança ou autorização por plano ativa. Ocultar controles no navegador não substitui permissões no backend.</p>
+      </section>
+
+      <section class="module-section" id="conta" aria-labelledby="accountTitle">
+        <div class="section-title"><h2 id="accountTitle">Perfil e segurança</h2><span class="module-state pending">Conta demonstrativa</span></div>
+        <div class="dashboard-top"><div class="info-panel"><h3>Usuário de demonstração</h3><p>Identidade, e-mail e assinatura não estão autenticados nem persistidos nesta interface.</p></div><div class="info-panel"><h3>Antes de habilitar contas</h3><div class="requirement-list"><span>Verificação de e-mail</span><span>Recuperação segura</span><span>MFA administrativo</span><span>Expiração e revogação de sessão</span><span>Permissões no servidor</span><span>Trilha de auditoria</span></div></div></div>
       </section>
 
       <section class="hero" id="sobre">
