@@ -166,6 +166,35 @@ p { color: var(--muted); }
 .module-card:hover { border-color: var(--cyan); background: var(--surface-raised); }
 .module-card p { margin: 8px 0 16px; font-size: 13px; }
 .module-card .module-link { margin-top: auto; color: var(--cyan); font-size: 13px; font-weight: 750; }
+.module-state { display: inline-flex; width: fit-content; max-width: 100%; border: 1px solid var(--line); border-radius: 999px; padding: 3px 8px; color: var(--muted); font-size: 10px; font-weight: 750; line-height: 1.35; }
+.module-state.live { border-color: rgba(69,214,160,.4); background: rgba(69,214,160,.1); color: var(--green); }
+.module-state.demo { border-color: rgba(49,214,209,.35); background: rgba(49,214,209,.08); color: var(--cyan); }
+.module-state.pending { border-color: rgba(241,189,85,.35); background: rgba(241,189,85,.08); color: var(--gold); }
+.module-section { scroll-margin-top: 90px; margin-top: 40px; }
+.module-section > .section-title { margin-top: 0; }
+.module-section .section-copy { max-width: 800px; margin: -4px 0 16px; }
+.number-matrix { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 6px; }
+.matrix-cell { min-width: 0; aspect-ratio: 1; border: 1px solid var(--line); border-radius: 6px; background: var(--surface-soft); color: var(--text); font-size: 12px; font-weight: 700; cursor: pointer; }
+.matrix-cell:hover, .matrix-cell[aria-pressed="true"] { border-color: var(--cyan); background: rgba(49,214,209,.18); color: var(--cyan); }
+.matrix-cell.column-label { aspect-ratio: auto; min-height: 30px; background: var(--surface-raised); color: var(--muted); cursor: default; }
+.matrix-toolbar { display: flex; align-items: center; justify-content: space-between; gap: 14px; margin: 0 0 12px; }
+.matrix-toolbar > strong { color: var(--text); font-size: 13px; }
+.matrix-toolbar > div { display: flex; flex-wrap: wrap; gap: 8px; }
+.matrix-toolbar .button { min-height: 38px; padding: 7px 11px; font-size: 12px; }
+.requirement-list { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; margin-top: 13px; }
+.requirement-list span { border-left: 2px solid var(--cyan); padding: 6px 9px; background: var(--surface-soft); color: var(--muted); font-size: 12px; }
+.analysis-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.analysis-grid .info-panel { padding: 16px; }
+.analysis-grid .info-panel p { margin-bottom: 0; font-size: 13px; }
+.plan-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.plan-grid .info-panel { padding: 16px; }
+.plan-grid h3 { margin-top: 12px; }
+.plan-grid p { margin-bottom: 0; font-size: 13px; }
+.flow-list { display: grid; gap: 8px; padding-left: 22px; color: var(--muted); }
+.flow-list li::marker { color: var(--cyan); font-weight: 800; }
+.module-section .info-panel { padding: 18px; }
+.module-section .info-panel h3 + p { margin-bottom: 0; }
+.module-section .legal-note { margin-top: 12px; }
 .planned-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
 .planned-card { border-left: 2px solid var(--violet); border-radius: 0 7px 7px 0; padding: 12px 14px; background: var(--surface-soft); }
 .planned-card strong { display: block; font-size: 14px; }
@@ -273,6 +302,8 @@ input::placeholder, textarea::placeholder { color: #8297af; }
   .workspace { padding-right: 24px; padding-left: 24px; }
   .status-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .module-grid, .feature-grid, .planned-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .analysis-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .plan-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 
 @media (max-width: 760px) {
@@ -307,6 +338,11 @@ input::placeholder, textarea::placeholder { color: #8297af; }
   h1 { font-size: 29px; }
   h2 { font-size: 21px; }
   .status-grid, .module-grid, .feature-grid, .planned-grid, .audience-grid, .difference-grid, .results-panel { grid-template-columns: 1fr; }
+  .analysis-grid, .plan-grid { grid-template-columns: 1fr; }
+  .requirement-list { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .number-matrix { gap: 3px; }
+  .matrix-cell { border-radius: 4px; font-size: 10px; }
+  .matrix-toolbar { align-items: flex-start; flex-direction: column; }
   .status-card { min-height: auto; }
   .hero h2 { font-size: 29px; }
   .hero-actions, .hero-actions .button { width: 100%; }
