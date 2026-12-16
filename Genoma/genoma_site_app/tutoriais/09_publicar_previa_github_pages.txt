@@ -1,0 +1,32 @@
+PUBLICAR A PREVIA DO GENOMA NO GITHUB PAGES
+
+O que esta publicação oferece
+- Um endereço público para apresentar as páginas do GENOMA.
+- Navegação entre Início, Calculadora, E-book, Suporte e Privacidade.
+- Layout responsivo e conteúdo demonstrativo.
+
+Limites desta prévia
+GitHub Pages hospeda arquivos estáticos. Ele não executa o servidor Node.js,
+a API, o banco de dados, formulários, autenticação ou pagamentos. A calculadora
+e os formulários informam que são demonstrativos e não enviam dados.
+O PDF privado do e-book e os dados locais não são publicados.
+
+Configuração única do repositório
+1. Abra https://github.com/GabsDelo/Genoma/settings/pages
+2. Em Build and deployment, selecione Source: GitHub Actions.
+3. Salve a configuração, se solicitado.
+
+Publicação
+1. Envie a branch de trabalho e abra um Pull Request para main.
+2. Depois que o Pull Request for revisado e integrado à main, abra a aba Actions.
+3. Aguarde o workflow "Deploy GENOMA preview" terminar com sucesso.
+4. O endereço esperado do projeto é https://gabsdelo.github.io/Genoma/ .
+5. Envie esse endereço ao Wilson. A primeira publicação pode levar alguns minutos.
+
+Atualizações futuras na pasta public/ iniciam uma nova publicação após chegarem
+à main. Mudanças somente no backend não são necessárias para atualizar esta
+prévia estática.
+
+Para usar API, cálculo real, suporte funcional, banco por usuário ou pagamento,
+publique o backend em um serviço próprio e configure o frontend para usar esse
+endereço. GitHub Pages sozinho não oferece esses recursos.

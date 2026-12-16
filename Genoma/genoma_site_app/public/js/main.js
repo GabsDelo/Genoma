@@ -9,6 +9,18 @@ const formMessage = document.querySelector("#formMessage");
 const menuButton = document.querySelector(".menu-toggle");
 const sidebar = document.querySelector("#primaryNav");
 const navBackdrop = document.querySelector(".nav-backdrop");
+const isStaticPreview = window.GENOMA_STATIC_PREVIEW === true;
+
+if (isStaticPreview) {
+  const workspace = document.querySelector(".workspace");
+  if (workspace) {
+    const notice = document.createElement("aside");
+    notice.className = "file-mode-notice";
+    notice.setAttribute("role", "status");
+    notice.textContent = "Prévia pública no GitHub Pages: navegação e conteúdo demonstrativo estão disponíveis; API, formulários e pagamentos não estão conectados.";
+    workspace.prepend(notice);
+  }
+}
 
 function supportDirectFileNavigation() {
   if (window.location.protocol !== "file:") return;
@@ -64,6 +76,17 @@ async function loadCheckoutConfig() {
     return;
   }
 
+  if (isStaticPreview) {
+    checkoutLinks.forEach((link) => {
+      link.href = "#";
+      link.textContent = "Pagamento indisponível nesta prévia";
+      link.classList.add("is-disabled");
+      link.setAttribute("aria-disabled", "true");
+      link.addEventListener("click", (event) => event.preventDefault());
+    });
+    return;
+  }
+
   try {
     const response = await fetch("/api/config");
     const data = await response.json();
@@ -102,6 +125,16 @@ async function loadDashboardStatus() {
   const checkoutChip = document.querySelector("#checkoutStatusChip");
   if (!apiLabel || !apiChip || !checkoutLabel || !checkoutChip) return;
 
+  if (isStaticPreview) {
+    apiLabel.textContent = "Backend não conectado";
+    apiChip.textContent = "Prévia estática";
+    apiChip.classList.add("pending");
+    checkoutLabel.textContent = "Não conectado";
+    checkoutChip.textContent = "Demonstração";
+    checkoutChip.classList.add("pending");
+    return;
+  }
+
   try {
     const [statusResponse, configResponse] = await Promise.all([
       fetch("/api/status"),
@@ -131,6 +164,11 @@ async function loadDashboardStatus() {
 if (megaForm) {
   megaForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isStaticPreview) {
+      megaMessage.textContent = "A calculadora precisa do backend GENOMA, que não é executado pelo GitHub Pages. Esta demonstração não gera nem envia combinações.";
+      megaResults.innerHTML = "";
+      return;
+    }
     megaMessage.textContent = "Calculando...";
     megaResults.innerHTML = "";
     const submitButton = megaForm.querySelector('button[type="submit"]');
@@ -189,6 +227,10 @@ if (megaForm) {
 if (supportForm) {
   supportForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isStaticPreview) {
+      supportMessage.textContent = "Este formulário é apenas demonstrativo e não envia nem armazena sua mensagem.";
+      return;
+    }
     supportMessage.textContent = "Enviando...";
 
     const formData = new FormData(supportForm);
@@ -220,6 +262,10 @@ if (supportForm) {
 if (leadForm) {
   leadForm.addEventListener("submit", async (event) => {
     event.preventDefault();
+    if (isStaticPreview) {
+      formMessage.textContent = "Este cadastro é apenas demonstrativo. Nenhum dado foi enviado ou armazenado.";
+      return;
+    }
     formMessage.textContent = "Enviando...";
 
     const formData = new FormData(leadForm);
