@@ -47,15 +47,20 @@
 
       <section class="dashboard-top" aria-label="Resumo do sistema">
         <div class="welcome-panel"><p class="eyebrow">Painel GENOMA</p><h2>Olá! Bem-vindo ao GENOMA</h2><p>A Mega-Sena é a primeira modalidade. A calculadora educativa organiza critérios para você montar combinações sem prometer previsões.</p><div class="hero-actions"><a class="button primary" href="/html/app.html">Abrir calculadora</a><a class="button secondary" href="/html/suporte.html">Ajuda e suporte</a></div><p class="legal-mini">Todas as combinações válidas têm a mesma probabilidade.</p></div>
-        <figure class="luna-reference-card"><img src="../assets/luna-dashboard-conceito.jpeg" alt="Conceito visual do painel GENOMA com a assistente Luna e módulos de análise"><figcaption>Referência conceitual. Indicadores e estados mostrados na imagem não são dados reais do sistema.</figcaption></figure>
+        <section class="luna-panel" aria-labelledby="lunaTitle">
+          <div class="luna-panel-heading"><span class="luna-mark" aria-hidden="true">L</span><div><p class="eyebrow">Assistente do GENOMA</p><h2 id="lunaTitle">Luna</h2></div><span class="status-chip pending">Em planejamento</span></div>
+          <p>A Luna foi pensada para explicar módulos e organizar análises. A integração de inteligência artificial ainda não está ativa.</p>
+          <div class="luna-capabilities"><span>Organizar</span><span>Explicar</span><span>Auditar</span></div>
+          <div class="hero-actions"><a class="button secondary" href="#sobre">Conhecer o GENOMA</a><a class="button tertiary" href="/html/app.html">Explorar calculadora</a></div>
+        </section>
       </section>
 
       <section class="status-grid" aria-label="Status dos recursos">
         <article class="status-card"><span class="status-label">API GENOMA</span><strong id="apiStatus">Verificando...</strong><span id="apiStatusChip" class="status-chip pending">Conectando</span></article>
-        <article class="status-card"><span class="status-label">Calculadora Mega-Sena</span><strong>Disponível</strong><span class="status-chip">Ativa</span></article>
+        <a class="status-card status-card-link" href="/html/app.html"><span class="status-label">Calculadora Mega-Sena</span><strong>Disponível</strong><span class="status-chip">Abrir ferramenta</span></a>
         <article class="status-card"><span class="status-label">Histórico oficial</span><strong>Não conectado</strong><span class="status-chip pending">Pendente</span></article>
-        <article class="status-card"><span class="status-label">Pagamento e acesso</span><strong id="checkoutStatus">Verificando...</strong><span id="checkoutStatusChip" class="status-chip pending">Pendente</span></article>
-        <article class="status-card"><span class="status-label">Suporte</span><strong>Formulário disponível</strong><span class="status-chip">Ativo</span></article>
+        <a class="status-card status-card-link" href="/html/ebook.html"><span class="status-label">Pagamento e acesso</span><strong id="checkoutStatus">Verificando...</strong><span id="checkoutStatusChip" class="status-chip pending">Ver detalhes</span></a>
+        <a class="status-card status-card-link" href="/html/suporte.html"><span class="status-label">Suporte</span><strong>Formulário disponível</strong><span class="status-chip">Abrir suporte</span></a>
       </section>
 
       <div class="section-title"><h2>Acesso rápido</h2><p>Ferramentas disponíveis neste protótipo</p></div>

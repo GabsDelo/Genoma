@@ -118,6 +118,7 @@ button, a, input, select, textarea { -webkit-tap-highlight-color: transparent; }
 .luna-status p { margin: 4px 0 0; color: var(--muted); font-size: 12px; }
 .workspace { min-width: 0; padding: 32px clamp(20px, 4vw, 60px) 46px; }
 .workspace > * { width: min(1120px, 100%); margin-right: auto; margin-left: auto; }
+.file-mode-notice { margin-bottom: 18px; border-left: 3px solid var(--gold); border-radius: 0 7px 7px 0; padding: 10px 13px; background: rgba(241,189,85,.08); color: var(--text); font-size: 12px; }
 .page-heading { margin-bottom: 26px; }
 .page-heading .eyebrow { margin: 0 0 7px; color: var(--cyan); font-size: 13px; font-weight: 800; }
 h1, h2, h3, p { letter-spacing: 0; }
@@ -142,14 +143,20 @@ p { color: var(--muted); }
 .welcome-panel .eyebrow { margin: 0 0 8px; color: var(--cyan); font-size: 12px; font-weight: 800; }
 .welcome-panel .hero-actions { margin-top: 16px; }
 .welcome-panel .legal-mini { color: var(--muted); font-size: 11px; }
-.luna-reference-card { min-width: 0; margin: 0; overflow: hidden; border: 1px solid var(--line); border-radius: var(--radius); background: var(--surface-soft); }
-.luna-reference-card img { display: block; width: 100%; aspect-ratio: 3 / 2; object-fit: cover; }
-.luna-reference-card figcaption { padding: 9px 12px; color: var(--muted); font-size: 11px; line-height: 1.4; }
-.luna-panel { border-color: #594a85; }
-.luna-panel strong { color: var(--violet); }
-.luna-panel p { margin: 6px 0 0; font-size: 13px; }
-.status-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+.luna-panel { display: flex; flex-direction: column; gap: 12px; border-color: #594a85; padding: 20px; }
+.luna-panel-heading { display: grid; grid-template-columns: 42px minmax(0,1fr) auto; align-items: center; gap: 10px; }
+.luna-panel-heading .eyebrow { margin: 0; color: var(--violet); font-size: 11px; font-weight: 800; }
+.luna-panel-heading h2 { margin-top: 2px; font-size: 20px; }
+.luna-mark { display: grid; place-items: center; width: 40px; aspect-ratio: 1; border: 1px solid #7563aa; border-radius: 8px; background: rgba(180,154,255,.13); color: var(--violet); font-size: 20px; font-weight: 800; }
+.luna-panel > p { margin: 0; font-size: 13px; }
+.luna-capabilities { display: flex; flex-wrap: wrap; gap: 7px; }
+.luna-capabilities span { border: 1px solid var(--line); border-radius: 6px; padding: 4px 8px; color: var(--muted); font-size: 11px; }
+.luna-panel .hero-actions { gap: 8px; margin-top: 0; }
+.luna-panel .button { min-height: 38px; padding: 7px 10px; font-size: 12px; }
+.status-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
 .status-card { min-height: 108px; padding: 16px; }
+.status-card-link { display: flex; flex-direction: column; align-items: flex-start; text-decoration: none; transition: border-color 150ms ease, background-color 150ms ease; }
+.status-card-link:hover { border-color: var(--cyan); background: var(--surface-raised); }
 .status-card .status-label { display: block; margin-bottom: 8px; color: var(--muted); font-size: 12px; }
 .status-card strong { display: block; color: var(--text); font-size: 15px; }
 .status-chip { display: inline-flex; margin-top: 7px; border-radius: 999px; padding: 3px 8px; background: rgba(69,214,160,.12); color: var(--green); font-size: 11px; font-weight: 700; }
@@ -264,7 +271,7 @@ input::placeholder, textarea::placeholder { color: #8297af; }
 @media (max-width: 1050px) {
   .app-layout { grid-template-columns: 205px minmax(0,1fr); }
   .workspace { padding-right: 24px; padding-left: 24px; }
-  .status-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .status-grid { grid-template-columns: repeat(3, minmax(0,1fr)); }
   .module-grid, .feature-grid, .planned-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
 }
 
@@ -282,6 +289,7 @@ input::placeholder, textarea::placeholder { color: #8297af; }
   .workspace { padding: 24px 18px 36px; }
   .dashboard-top { grid-template-columns: 1fr; }
   .hero { grid-template-columns: 1fr; gap: 18px; margin-top: 34px; }
+  .status-grid { grid-template-columns: repeat(2, minmax(0,1fr)); }
   .hero h2 { font-size: 32px; }
   .hero-image-card { max-width: 520px; }
   .support-layout, .calculator-section, .split-section { grid-template-columns: 1fr; }

@@ -10,6 +10,30 @@ const menuButton = document.querySelector(".menu-toggle");
 const sidebar = document.querySelector("#primaryNav");
 const navBackdrop = document.querySelector(".nav-backdrop");
 
+function supportDirectFileNavigation() {
+  if (window.location.protocol !== "file:") return;
+
+  document.querySelectorAll('a[href^="/"]').forEach((link) => {
+    const href = link.getAttribute("href");
+    if (href.startsWith("/html/")) {
+      link.setAttribute("href", href.slice("/html/".length));
+    } else if (href === "/" || href.startsWith("/#")) {
+      link.setAttribute("href", `index.html${href.slice(1)}`);
+    }
+  });
+
+  const workspace = document.querySelector(".workspace");
+  if (workspace) {
+    const notice = document.createElement("aside");
+    notice.className = "file-mode-notice";
+    notice.setAttribute("role", "status");
+    notice.textContent = "Arquivo aberto diretamente: a navegação entre páginas funciona; calculadora, formulários e status da API precisam do servidor Node.js.";
+    workspace.prepend(notice);
+  }
+}
+
+supportDirectFileNavigation();
+
 function setMenuOpen(open) {
   if (!menuButton || !sidebar || !navBackdrop) return;
   sidebar.classList.toggle("is-open", open);

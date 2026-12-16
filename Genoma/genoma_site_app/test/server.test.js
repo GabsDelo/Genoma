@@ -29,18 +29,17 @@ test("serve paginas publicas e cabecalhos de seguranca", async () => {
   assert.match(response.headers.get("content-security-policy"), /object-src 'none'/);
 });
 
-test("painel inicial inclui a referencia da Luna e informa que e conceitual", async () => {
+test("painel inicial apresenta a Luna como modulo futuro sem embutir a imagem de referencia", async () => {
   const response = await fetch(baseUrl);
   const html = await response.text();
-  assert.match(html, /luna-dashboard-conceito\.jpeg/);
-  assert.match(html, /Indicadores e estados mostrados na imagem não são dados reais/);
+  assert.match(html, /Assistente do GENOMA/);
+  assert.match(html, /A integração de inteligência artificial ainda não está ativa/);
+  assert.doesNotMatch(html, /luna-dashboard-conceito\.jpeg/);
   assert.match(html, /id="apiStatus"/);
   assert.match(html, /id="checkoutStatus"/);
-
-  const image = await fetch(`${baseUrl}/assets/luna-dashboard-conceito.jpeg`);
-  assert.equal(image.status, 200);
-  assert.match(image.headers.get("content-type"), /image\/jpeg/);
-  assert.ok((await image.arrayBuffer()).byteLength > 100_000);
+  assert.match(html, /href="\/html\/app\.html"/);
+  assert.match(html, /href="\/html\/ebook\.html"/);
+  assert.match(html, /href="\/html\/suporte\.html"/);
 });
 
 test("nao serve dados, pdf, pastas privadas nem traversal", async () => {
