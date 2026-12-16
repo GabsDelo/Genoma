@@ -1,97 +1,90 @@
 # GENOMA
 
-**A inteligencia por tras das decisoes.**
+**Caçador das Loterias. Ciência, análise e organização de critérios.**
 
-GENOMA e uma plataforma educacional voltada para pensamento estrategico, uso consciente de tecnologia e organizacao de criterios em jogos de loteria. O projeto reune uma pagina de apresentacao, ebook em PDF, area de suporte, calculadora educativa da Mega-Sena e backend Node.js.
+O GENOMA é um projeto educacional em desenvolvimento. Hoje inclui páginas institucionais, suporte, uma calculadora heurística de combinações da Mega-Sena e uma API Node.js. O site não prevê sorteios, não aumenta a probabilidade matemática de uma aposta simples e não garante prêmios.
 
-> Aviso importante: o GENOMA nao preve sorteios, nao garante premios e nao oferece metodo infalivel. Todo o conteudo tem finalidade educacional, analitica e responsavel.
+As referências de produto e identidade visual estão em `../documentos`. Elas descrevem telas conceituais e módulos futuros; telas de apresentação não significam que esses recursos já estejam implementados.
 
-## Status do projeto
+## Estado atual
 
-Em desenvolvimento ativo.
+- Painel inicial alinhado à direção visual das apresentações, preservando as páginas de início, e-book, suporte e calculadora.
+- Menu lateral adaptável a uma gaveta de navegação em telas pequenas.
+- Calculadora com validação de dezenas, jogos únicos e critérios claramente descritos como heurísticas.
+- Frequências “quentes/frias” desabilitadas até existir integração com histórico oficial verificável.
+- Backend com rotas de status, configuração, cadastro, suporte e geração de combinações.
+- Arquivos públicos separados dos dados locais; o PDF do e-book fica fora da raiz pública e a entrega é bloqueada até haver autenticação e confirmação real de pagamento.
+- Testes automatizados com `node:test`.
 
-Versao atual:
-
-- site responsivo;
-- ebook integrado;
-- calculadora educativa;
-- suporte via formulario;
-- configuracao de checkout por variavel de ambiente;
-- tutoriais de execucao, deploy e API.
-
-## Recursos
-
-- **Pagina inicial** com apresentacao do GENOMA e chamada para compra.
-- **Ebook em PDF** acessivel pelo navegador.
-- **Calculadora estrategica** com filtros educativos para gerar combinacoes.
-- **Suporte** com registro local de mensagens.
-- **Backend Node.js** sem dependencia externa.
-- **Tutoriais** para rodar localmente, publicar online e configurar checkout.
-- **Politicas de colaboracao e seguranca** para manter o projeto organizado.
-
-## Tecnologias
-
-- HTML
-- CSS
-- JavaScript
-- Node.js
-- PDF gerado com Python/ReportLab
+Checkout, autenticação, assinaturas, webhook, histórico oficial, banco de dados de produção e IA Luna ainda não estão implementados.
 
 ## Estrutura
 
 ```text
-Genoma/
-  genoma_site_app/
-    assets/       imagens, logo e ebook
-    backend/      servidor Node.js
-    css/          estilos do site
-    data/         arquivos locais de runtime
-    html/         paginas do site
-    js/           scripts do frontend
-    tools/        ferramentas auxiliares
-    tutoriais/    guias em texto
-    package.json
+Genoma/genoma_site_app/
+  backend/       servidor, regras da calculadora e armazenamento
+  data/          dados locais privados, ignorados pelo Git
+  private/       arquivos privados como o PDF do e-book, ignorados pelo Git
+  public/        raiz HTTP
+    assets/      imagens e identidade visual
+    css/         estilos responsivos
+    html/        páginas do site
+    js/          scripts do navegador
+  test/          testes da API e regras de negócio
+  tools/         ferramentas auxiliares
+  tutoriais/     guias de desenvolvimento e deploy
 ```
 
-## Rodar localmente
+## Requisitos e inicialização
+
+Requer Node.js 20 ou superior. Não há dependências npm externas.
+
+No PowerShell:
 
 ```powershell
-cd Genoma\genoma_site_app
+Set-Location 'E:\Projetos GitHub\Genoma\codigos\Genoma\genoma_site_app'
 npm start
 ```
 
-Acesse:
+Abra `http://localhost:3000`. Para parar o servidor, pressione `Ctrl+C` no terminal.
 
-```text
-http://127.0.0.1:3000
-```
-
-## Configurar checkout
-
-O botao de compra usa a variavel de ambiente `CHECKOUT_URL`.
+## Verificação e testes
 
 ```powershell
-$env:CHECKOUT_URL="https://seu-link-de-checkout.com"
+npm run check
+npm test
+```
+
+## Configuração
+
+Copie `.env.example` para `.env` na raiz do checkout e preencha somente valores reais e apropriados ao ambiente. O Node.js puro deste protótipo não carrega `.env` automaticamente; no desenvolvimento local, defina as variáveis na sessão do PowerShell:
+
+```powershell
+$env:PORT = "3000"
+$env:CORS_ORIGINS = "https://seudominio.com.br"
 npm start
 ```
 
-Sem essa variavel, o botao fica em modo de espera.
+`CHECKOUT_URL` configura somente um link externo. Não processa pagamento, não recebe confirmação e não libera conteúdo. Nunca coloque segredos no frontend ou no GitHub.
 
-## Rotas principais
+## Páginas e API
 
-| Metodo | Rota | Descricao |
+| Método | Rota | Uso |
 | --- | --- | --- |
-| GET | `/` | Pagina inicial |
-| GET | `/html/ebook.html` | Acesso ao ebook |
-| GET | `/html/suporte.html` | Pagina de suporte |
-| GET | `/html/app.html` | Calculadora |
-| GET | `/api/status` | Status do backend |
-| GET | `/api/config` | Configuracao publica |
-| POST | `/api/leads` | Cadastro de interesse |
-| POST | `/api/support` | Mensagens de suporte |
-| POST | `/api/mega-sena/generate` | Geracao educativa de combinacoes |
+| GET | `/` | Painel inicial |
+| GET | `/html/app.html` | Calculadora educativa |
+| GET | `/html/ebook.html` | Estado de acesso ao e-book |
+| GET | `/html/suporte.html` | Formulário de suporte |
+| GET | `/html/privacidade.html` | Aviso informativo do protótipo |
+| GET | `/api/status` | Estado do servidor |
+| GET | `/api/product` | Informações públicas do produto |
+| GET | `/api/config` | Configuração pública do checkout |
+| GET | `/api/ebook` | Retorna indisponível enquanto acesso pago não for implementado |
+| POST | `/api/leads` | Cadastro de interesse com consentimento explícito |
+| POST | `/api/support` | Mensagem de suporte |
+| POST | `/api/mega-sena/generate` | Geração heurística de combinações |
 
-## Exemplo da API da calculadora
+Exemplo do gerador:
 
 ```json
 {
@@ -102,59 +95,26 @@ Sem essa variavel, o botao fica em modo de espera.
 }
 ```
 
-Estrategias disponiveis:
+Estratégias atualmente disponíveis: `balanced` e `anti-popular`. `hot` e `cold` são recusadas até haver uma fonte histórica oficial integrada e validada. Mesmo com critérios, toda combinação simples tem a mesma probabilidade matemática.
 
-- `balanced`
-- `anti-popular`
-- `hot`
-- `cold`
+## Segurança e privacidade
 
-## Deploy online
+- `/public` é a única raiz servida por HTTP.
+- `data/*.json`, `.env` e `private/*` não devem ser publicados.
+- Há limites de requisição, validação de JSON e campos, rate limit básico, restrição de origem configurável e cabeçalhos de segurança.
+- O armazenamento JSON serve somente para desenvolvimento de uma instância. Não oferece autenticação administrativa, transações multi-instância ou backup automático.
+- O aviso de privacidade é informativo, não constitui parecer jurídico nem define base legal. Finalidade, retenção, solicitações dos titulares e política final precisam ser revisadas pelo responsável antes de coleta em produção.
+- A remoção do PDF da pasta pública não o remove dos commits antigos do histórico Git. Como o repositório é público, avalie o risco de exposição do conteúdo histórico antes de disponibilizar o livro comercialmente.
 
-Para deixar o projeto disponivel para terceiros, use uma hospedagem com suporte a Node.js.
+## Antes de produção
 
-Opcoes recomendadas:
+1. Integrar uma plataforma de pagamento e validar webhooks com assinatura.
+2. Criar autenticação segura, controle de acesso e entrega protegida do e-book.
+3. Migrar o armazenamento para banco persistente, com backup e restauração testados.
+4. Configurar domínio, HTTPS, origem CORS, logs, monitoramento e limites de hospedagem.
+5. Revisar segurança, privacidade, termos, suporte e obrigações aplicáveis.
+6. Integrar fonte oficial de resultados e documentar atualização, proveniência e validação.
 
-- Render
-- Railway
-- VPS Ubuntu
-- Hostinger com Node.js
+## Contribuição
 
-Variaveis de ambiente recomendadas:
-
-```text
-PORT=3000
-NODE_ENV=production
-CHECKOUT_URL=https://seu-link-de-checkout.com
-```
-
-## Proximos passos
-
-- Criar autenticacao de usuarios.
-- Integrar banco de dados real.
-- Integrar webhook da plataforma de pagamento.
-- Proteger ebook e calculadora apenas para usuarios pagantes.
-- Criar painel administrativo para leads e suporte.
-
-## Colaboracao
-
-Leia antes de contribuir:
-
-- [CONTRIBUTING.md](CONTRIBUTING.md)
-- [SECURITY.md](SECURITY.md)
-- [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md)
-
-## Seguranca
-
-Nao publique:
-
-- `.env`
-- senhas
-- tokens
-- chaves de API
-- dados reais de leads
-- mensagens reais de suporte
-
-## Licenca
-
-Este projeto e proprietario. Veja [LICENSE](LICENSE).
+Consulte [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e [CODE_OF_CONDUCT.md](CODE_OF_CONDUCT.md). O repositório é público; nunca inclua dados pessoais ou credenciais em commits.

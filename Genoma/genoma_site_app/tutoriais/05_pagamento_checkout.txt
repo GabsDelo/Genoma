@@ -1,55 +1,32 @@
-GENOMA - PAGAMENTO E CHECKOUT
+GENOMA - CHECKOUT E ENTREGA DO E-BOOK
 
-Objetivo:
+ESTADO ATUAL
+O backend aceita CHECKOUT_URL como endereço de uma página externa de pagamento.
+Isso apenas configura o link do botão. Não processa pagamentos, não identifica o
+comprador, não confirma transações e não concede acesso.
 
-Deixar o site pronto para vender o acesso por R$ 39,90 usando uma plataforma de pagamento externa.
+O PDF fica fora da pasta public e não é entregue pela rota /api/ebook. A página do
+e-book informa que o acesso pago ainda não está disponível. Não compartilhe um link
+direto para o PDF em produção.
 
-Como funciona:
+CONFIGURAR LINK EXTERNO PARA TESTE
+No PowerShell, antes de iniciar o servidor:
 
-1. O site apresenta o GENOMA.
-2. O visitante clica em "Comprar Agora - R$ 39,90".
-3. O botao leva para o link de checkout configurado no servidor.
-4. A plataforma de pagamento processa a compra.
-5. Depois, voce pode liberar o ebook e a calculadora para o comprador.
+   $env:CHECKOUT_URL = 'https://checkout-real-fornecido-pela-plataforma'
+   npm start
 
-Configuracao do link de pagamento:
+Use apenas um link HTTPS real. Não coloque chaves secretas no navegador nem no Git.
+Ainda assim, o botão externo não é um fluxo de compra integrado.
 
-O backend usa a variavel de ambiente:
+PARA VENDER COM SEGURANÇA, AINDA É NECESSÁRIO
+1. Escolher o provedor e criar o produto/preço na conta oficial.
+2. Integrar a criação da sessão de checkout no backend.
+3. Validar webhook assinado e idempotente para pagamento aprovado, estorno e chargeback.
+4. Criar identidade de usuário e guardar direitos de acesso em banco persistente.
+5. Liberar arquivo privado somente após verificar o direito do usuário no servidor.
+6. Criar suporte a recuperação de acesso, exclusão e trilha de auditoria.
+7. Testar pagamentos sandbox, reenvio de webhook, estornos e tentativas de acesso indevido.
 
-CHECKOUT_URL
-
-Exemplo no Windows PowerShell:
-
-$env:CHECKOUT_URL="https://seu-link-de-checkout.com"
-npm start
-
-Exemplo em hospedagem online:
-
-Na plataforma de deploy, crie uma variavel de ambiente chamada:
-
-CHECKOUT_URL
-
-E coloque o link real do checkout.
-
-Preco atual:
-
-R$ 39,90
-
-Onde o preco aparece:
-
-html\index.html
-html\ebook.html
-html\suporte.html
-html\app.html
-backend\server.js
-
-Importante:
-
-Este projeto ainda nao tem autenticacao de usuario, area de membros com login ou webhook automatico de pagamento.
-Para ficar 100% comercial, os proximos passos tecnicos sao:
-
-1. Criar login e senha para usuarios.
-2. Criar banco de dados real.
-3. Integrar webhook da plataforma de pagamento.
-4. Liberar acesso automaticamente apos pagamento aprovado.
-5. Proteger o ebook e a calculadora atras do login.
+Não simule pagamentos aprovados. Não anuncie “acesso imediato” enquanto a entrega não
+estiver integrada e testada. Defina e revise preço, política de reembolso, termos e
+obrigações aplicáveis antes de iniciar vendas.
